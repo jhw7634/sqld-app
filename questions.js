@@ -231,7 +231,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "집계 함수",
     "q": "테이블 T의 C1 컬럼 값이 아래와 같을 때, 다음 SQL의 결과는?",
-    "code": "-- C1: 10, NULL, 20, NULL\nSELECT COUNT(*), COUNT(C1)\n  FROM T;",
+    "code": "-- T(C1): (10), (NULL), (20), (NULL)\nSELECT COUNT(*), COUNT(C1)\n  FROM T;",
     "options": [
       "4, 4",
       "4, 2",
@@ -258,7 +258,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "집계 함수",
     "q": "테이블 T의 C1 컬럼 값이 아래와 같을 때, 다음 SQL의 결과는?",
-    "code": "-- C1: 10, NULL, 20, NULL\nSELECT AVG(C1)\n  FROM T;",
+    "code": "-- T(C1): (10), (NULL), (20), (NULL)\nSELECT AVG(C1)\n  FROM T;",
     "options": [
       "7.5",
       "15",
@@ -3694,7 +3694,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "NATURAL JOIN",
     "q": "A(ID, TYPE, X)와 B(ID, TYPE, Y)가 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- A: (1, 'P', 'a'), (2, 'Q', 'b'), (3, 'P', 'c')\n-- B: (1, 'P', 'x'), (2, 'P', 'y'), (3, 'P', 'z')\nSELECT COUNT(*) FROM A NATURAL JOIN B;",
+    "code": "-- A(ID, TYPE, X): (1, 'P', 'a'), (2, 'Q', 'b'), (3, 'P', 'c')\n-- B(ID, TYPE, Y): (1, 'P', 'x'), (2, 'P', 'y'), (3, 'P', 'z')\nSELECT COUNT(*) FROM A NATURAL JOIN B;",
     "options": [
       "1",
       "2",
@@ -4176,7 +4176,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "EQUI JOIN",
     "q": "A(K1, K2)와 B(K1, K2)가 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- A: (1, 'a'), (1, 'b'), (2, 'a')\n-- B: (1, 'a'), (2, 'b'), (2, 'a')\nSELECT A.K1, A.K2\n  FROM A JOIN B\n    ON A.K1 = B.K1 AND A.K2 = B.K2\n ORDER BY 1, 2;",
+    "code": "-- A(K1, K2): (1, 'a'), (1, 'b'), (2, 'a')\n-- B(K1, K2): (1, 'a'), (2, 'b'), (2, 'a')\nSELECT A.K1, A.K2\n  FROM A JOIN B\n    ON A.K1 = B.K1 AND A.K2 = B.K2\n ORDER BY 1, 2;",
     "options": [
       "(1, a), (2, a)",
       "(1, a), (1, b), (2, a)",
@@ -4433,7 +4433,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "스칼라 서브쿼리",
     "q": "DEPT와 EMP 테이블이 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- DEPT(DEPTNO): 10, 20, 30\n-- EMP(ENAME, DEPTNO): ('A', 10), ('B', 10), ('C', 20)\nSELECT D.DEPTNO,\n       (SELECT COUNT(*) FROM EMP E WHERE E.DEPTNO = D.DEPTNO) AS CNT,\n       (SELECT MAX(ENAME) FROM EMP E WHERE E.DEPTNO = D.DEPTNO) AS LAST_NM\n  FROM DEPT D\n WHERE D.DEPTNO = 30;",
+    "code": "-- DEPT(DEPTNO): (10), (20), (30)\n-- EMP(ENAME, DEPTNO): ('A', 10), ('B', 10), ('C', 20)\nSELECT D.DEPTNO,\n       (SELECT COUNT(*) FROM EMP E WHERE E.DEPTNO = D.DEPTNO) AS CNT,\n       (SELECT MAX(ENAME) FROM EMP E WHERE E.DEPTNO = D.DEPTNO) AS LAST_NM\n  FROM DEPT D\n WHERE D.DEPTNO = 30;",
     "options": [
       "30, NULL, NULL",
       "30, 0, 0",
@@ -4792,7 +4792,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "EXISTS",
     "q": "CUSTOMER와 ORDERS 테이블이 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- CUSTOMER(CID): 1, 2, 3, 4\n-- ORDERS(OID, CID): (100, 1), (101, 1), (102, 3), (103, 4), (104, 5)\nSELECT COUNT(*)\n  FROM CUSTOMER C\n WHERE EXISTS (SELECT 1\n                 FROM ORDERS O\n                WHERE O.CID = C.CID);",
+    "code": "-- CUSTOMER(CID): (1), (2), (3), (4)\n-- ORDERS(OID, CID): (100, 1), (101, 1), (102, 3), (103, 4), (104, 5)\nSELECT COUNT(*)\n  FROM CUSTOMER C\n WHERE EXISTS (SELECT 1\n                 FROM ORDERS O\n                WHERE O.CID = C.CID);",
     "options": [
       "1",
       "2",
@@ -6957,7 +6957,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "ON DELETE CASCADE",
     "q": "다음 SQL을 차례로 실행했을 때 마지막 SELECT의 결과는?",
-    "code": "CREATE TABLE DEPT (DEPTNO INT PRIMARY KEY);\nCREATE TABLE EMP (\n  EMPNO  INT PRIMARY KEY,\n  DEPTNO INT REFERENCES DEPT (DEPTNO) ON DELETE CASCADE\n);\n-- DEPT: 10, 20 / EMP(EMPNO, DEPTNO): (1, 10), (2, 10), (3, 20)\nDELETE FROM DEPT WHERE DEPTNO = 10;\n\nSELECT COUNT(*) FROM EMP;",
+    "code": "CREATE TABLE DEPT (DEPTNO INT PRIMARY KEY);\nCREATE TABLE EMP (\n  EMPNO  INT PRIMARY KEY,\n  DEPTNO INT REFERENCES DEPT (DEPTNO) ON DELETE CASCADE\n);\n-- DEPT(DEPTNO): (10), (20)\n-- EMP(EMPNO, DEPTNO): (1, 10), (2, 10), (3, 20)\nDELETE FROM DEPT WHERE DEPTNO = 10;\n\nSELECT COUNT(*) FROM EMP;",
     "options": [
       "1",
       "2",
@@ -6985,7 +6985,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "ON DELETE SET NULL",
     "q": "다음 SQL을 차례로 실행했을 때 마지막 SELECT의 결과는?",
-    "code": "CREATE TABLE DEPT (DEPTNO INT PRIMARY KEY);\nCREATE TABLE EMP (\n  EMPNO  INT PRIMARY KEY,\n  DEPTNO INT REFERENCES DEPT (DEPTNO) ON DELETE SET NULL\n);\n-- DEPT: 10, 20 / EMP(EMPNO, DEPTNO): (1, 10), (2, 10), (3, 20)\nDELETE FROM DEPT WHERE DEPTNO = 10;\n\nSELECT COUNT(*), COUNT(DEPTNO) FROM EMP;",
+    "code": "CREATE TABLE DEPT (DEPTNO INT PRIMARY KEY);\nCREATE TABLE EMP (\n  EMPNO  INT PRIMARY KEY,\n  DEPTNO INT REFERENCES DEPT (DEPTNO) ON DELETE SET NULL\n);\n-- DEPT(DEPTNO): (10), (20)\n-- EMP(EMPNO, DEPTNO): (1, 10), (2, 10), (3, 20)\nDELETE FROM DEPT WHERE DEPTNO = 10;\n\nSELECT COUNT(*), COUNT(DEPTNO) FROM EMP;",
     "options": [
       "3, 1",
       "1, 1",
@@ -7749,20 +7749,20 @@ window.SQLD_QUESTIONS = [
     "freq": "mid",
     "subject": 1,
     "topic": "관계 읽기",
-    "q": "ERD에서 '고객'과 '주문' 사이의 관계가 \"한 고객은 주문을 하지 않을 수도 있고 여러 건 할 수도 있다. 한 주문은 반드시 한 고객에게 속한다\"로 읽힐 때, 이 관계의 카디널리티와 옵셔널리티로 옳은 것은?",
+    "q": "\"한 고객은 주문을 하지 않을 수도 있고 여러 건 할 수도 있다. 한 주문은 반드시 한 고객에게 속한다\"는 업무 규칙을 IE 표기법으로 그릴 때, 관계선 양쪽 끝의 기호로 옳은 것은?",
     "options": [
-      "고객 1 : 주문 M, 고객 쪽 필수, 주문 쪽 선택",
-      "고객 M : 주문 1, 양쪽 모두 필수",
-      "고객 1 : 주문 1, 양쪽 모두 선택",
-      "고객 1 : 주문 M, 고객 쪽 선택, 주문 쪽 필수"
+      "고객 쪽 끝은 반드시 하나(||), 주문 쪽 끝은 0개 이상(○와 까마귀발)",
+      "고객 쪽 끝은 0 또는 하나(○|), 주문 쪽 끝은 1개 이상(|와 까마귀발)",
+      "고객 쪽 끝은 0개 이상(○와 까마귀발), 주문 쪽 끝은 반드시 하나(||)",
+      "고객 쪽 끝과 주문 쪽 끝 모두 반드시 하나(||)"
     ],
-    "answer": 4,
-    "exp": "고객 하나가 여러 주문을 가질 수 있으므로 1:M이고, 고객은 주문이 없어도 되니 주문 쪽 참여가 선택적입니다. 주문은 반드시 고객이 있어야 하므로 고객 쪽 참여가 필수입니다. 보통 '고객(1, 필수) — 주문(M, 선택)'으로 표기합니다.",
+    "answer": 1,
+    "exp": "기호는 상대편에서 봤을 때 몇 개와 연결되는지를 나타냅니다. 주문에서 보면 고객은 반드시 한 명이므로 고객 쪽 끝이 ||이고, 고객에서 보면 주문은 0건일 수도 여러 건일 수도 있으므로 주문 쪽 끝이 ○와 까마귀발입니다.",
     "why": [
-      "선택과 필수가 뒤바뀌었습니다. 주문이 반드시 고객에 속하므로 고객 쪽이 필수이고, 고객은 주문이 없어도 되므로 주문 쪽이 선택입니다.",
-      "한 고객이 여러 주문을 가지므로 고객이 1, 주문이 M입니다. 또한 고객은 주문이 없어도 되므로 양쪽 모두 필수가 아닙니다.",
-      "고객 하나에 주문이 여러 건 가능하므로 1:1이 아니며, 주문 쪽에서 고객은 필수입니다.",
-      ""
+      "",
+      "고객이 없는 주문을 허용하고, 모든 고객이 주문을 1건 이상 해야 한다는 뜻이 됩니다. 업무 규칙과 반대입니다.",
+      "양쪽 끝의 기호가 뒤바뀌었습니다. 주문 하나에 고객이 여러 명일 수 있다는 뜻이 됩니다.",
+      "고객 한 명이 주문을 꼭 한 건만 한다는 뜻이 되어, 주문이 없거나 여러 건인 고객을 나타낼 수 없습니다."
     ]
   },
   {
@@ -7819,7 +7819,7 @@ window.SQLD_QUESTIONS = [
     "subject": 1,
     "topic": "제1정규형",
     "q": "다음 테이블은 어떤 정규형을 위반하고 있는가?",
-    "code": "-- 학생(학번, 이름, 수강과목)\n-- (101, '민지', 'SQL, 통계')\n-- (102, '도윤', 'SQL')\n-- (103, '서아', '통계, 파이썬, SQL')",
+    "code": "-- 학생(학번, 이름, 수강과목): (101, '민지', 'SQL, 통계'), (102, '도윤', 'SQL'), (103, '서아', '통계, 파이썬, SQL')",
     "options": [
       "제3정규형: 일반 속성이 다른 일반 속성에 종속되어 있다",
       "정규형을 모두 만족한다",
@@ -8243,7 +8243,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "OUTER JOIN으로 없는 행 찾기",
     "q": "A, B 테이블이 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- A(ID): (1), (2), (3)   B(ID): (1), (2), (5)\nSELECT COUNT(*)\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID\n WHERE B.ID IS NULL;",
+    "code": "-- A(ID): (1), (2), (3)\n-- B(ID): (1), (2), (5)\nSELECT COUNT(*)\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID\n WHERE B.ID IS NULL;",
     "options": [
       "0",
       "2",
@@ -8322,7 +8322,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "LEFT와 RIGHT의 대칭",
     "q": "A, B 테이블이 있을 때, 다음 중 나머지 셋과 결과가 다른 SQL은?",
-    "code": "-- A(ID): (1), (2), (3)   B(ID): (2), (3), (4), (4)",
+    "code": "-- A(ID): (1), (2), (3)\n-- B(ID): (2), (3), (4), (4)",
     "options": [
       "SELECT COUNT(*) FROM A LEFT OUTER JOIN B ON A.ID = B.ID",
       "SELECT COUNT(*) FROM B RIGHT OUTER JOIN A ON A.ID = B.ID",
@@ -8355,7 +8355,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "조인과 NULL 키",
     "q": "A, B 테이블이 아래와 같을 때 다음 SQL의 결과는?",
-    "code": "-- A(K): (1), (NULL), (2)   B(K): (1), (NULL), (3)\nSELECT COUNT(*)\n  FROM A INNER JOIN B\n    ON A.K = B.K;",
+    "code": "-- A(K): (1), (NULL), (2)\n-- B(K): (1), (NULL), (3)\nSELECT COUNT(*)\n  FROM A INNER JOIN B\n    ON A.K = B.K;",
     "options": [
       "2",
       "1",
@@ -8523,7 +8523,7 @@ window.SQLD_QUESTIONS = [
     "subject": 2,
     "topic": "MINUS와 중복",
     "q": "A, B 테이블이 아래와 같을 때 다음 SQL의 결과 행 수는?",
-    "code": "-- A(C1): (1), (1), (2), (3)   B(C1): (3), (4)\nSELECT C1 FROM A\nMINUS\nSELECT C1 FROM B;",
+    "code": "-- A(C1): (1), (1), (2), (3)\n-- B(C1): (3), (4)\nSELECT C1 FROM A\nMINUS\nSELECT C1 FROM B;",
     "options": [
       "2",
       "3",
@@ -9006,6 +9006,1377 @@ window.SQLD_QUESTIONS = [
       "ON EMP처럼 특정 객체를 지정하는 권한은 객체 권한입니다. 맞는 설명입니다.",
       "CREATE TABLE, CREATE SESSION처럼 객체를 지정하지 않는 권한은 시스템 권한입니다. 맞는 설명입니다."
     ]
+  },
+  {
+    "id": "x4-model-1",
+    "exam": 4,
+    "unit": "model",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "ERD 표기법",
+    "q": "다음은 도서관 업무를 IE 표기법으로 그린 ERD이다. 이 모델에 대한 설명으로 가장 적절한 것은?",
+    "pic": "<svg viewBox=\"0 0 320 125\"><rect class=\"b\" x=\"1\" y=\"14\" width=\"72\" height=\"70\"/><rect class=\"h\" x=\"1\" y=\"14\" width=\"72\" height=\"22\"/><text class=\"k\" x=\"37\" y=\"30\">회원</text><text class=\"t l\" x=\"7\" y=\"52\">회원번호</text><path class=\"ar\" d=\"M1 59H73\"/><text class=\"t l\" x=\"7\" y=\"74\">회원명</text><rect class=\"b\" x=\"112\" y=\"14\" width=\"96\" height=\"87\"/><rect class=\"h\" x=\"112\" y=\"14\" width=\"96\" height=\"22\"/><text class=\"k\" x=\"160\" y=\"30\">대여</text><text class=\"t l\" x=\"118\" y=\"52\">대여번호</text><path class=\"ar\" d=\"M112 59H208\"/><text class=\"t l\" x=\"118\" y=\"74\">회원번호(FK)</text><text class=\"t l\" x=\"118\" y=\"91\">도서번호(FK)</text><rect class=\"b\" x=\"247\" y=\"14\" width=\"72\" height=\"70\"/><rect class=\"h\" x=\"247\" y=\"14\" width=\"72\" height=\"22\"/><text class=\"k\" x=\"283\" y=\"30\">도서</text><text class=\"t l\" x=\"253\" y=\"52\">도서번호</text><path class=\"ar\" d=\"M247 59H319\"/><text class=\"t l\" x=\"253\" y=\"74\">도서명</text><path class=\"ln\" d=\"M73 70H112\" stroke-dasharray=\"4 3\"/><path class=\"ln\" d=\"M78 64V76\"/><path class=\"ln\" d=\"M83 64V76\"/><path class=\"ln\" d=\"M112 63L102 70L112 77\"/><circle class=\"o\" cx=\"98\" cy=\"70\" r=\"4\"/><path class=\"ln\" d=\"M208 70H247\" stroke-dasharray=\"4 3\"/><path class=\"ln\" d=\"M208 63L218 70L208 77\"/><circle class=\"o\" cx=\"222\" cy=\"70\" r=\"4\"/><path class=\"ln\" d=\"M242 64V76\"/><path class=\"ln\" d=\"M237 64V76\"/></svg>",
+    "options": [
+      "대여를 한 번도 하지 않은 회원은 등록할 수 없다",
+      "대여 한 건에 여러 권의 도서를 함께 연결할 수 있다",
+      "대여 한 건은 반드시 회원 한 명과 도서 한 권에 연결된다",
+      "도서 한 권은 지금까지 한 번만 대여될 수 있다"
+    ],
+    "answer": 3,
+    "exp": "회원과 도서 쪽 끝은 세로줄 두 개(||)라서 '반드시 하나'입니다. 대여 쪽 끝은 ○와 까마귀발이라서 '없을 수도, 여러 건일 수도' 있습니다. 따라서 대여 한 건은 회원 한 명, 도서 한 권에 꼭 연결됩니다.",
+    "why": [
+      "대여 쪽 끝에 ○가 있으므로 대여가 0건인 회원도 등록할 수 있습니다.",
+      "도서 쪽 끝이 || 이므로 대여 한 건에는 도서가 한 권만 연결됩니다.",
+      "",
+      "대여 쪽 끝이 까마귀발이므로 도서 한 권이 여러 번 대여될 수 있습니다."
+    ]
+  },
+  {
+    "id": "x4-key-1",
+    "exam": 4,
+    "unit": "key",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "식별·비식별 관계",
+    "q": "다음 ERD에 대한 설명으로 가장 적절하지 않은 것은?",
+    "pic": "<svg viewBox=\"0 0 320 125\"><rect class=\"b\" x=\"10\" y=\"14\" width=\"110\" height=\"87\"/><rect class=\"h\" x=\"10\" y=\"14\" width=\"110\" height=\"22\"/><text class=\"k\" x=\"65\" y=\"30\">진료</text><text class=\"t l\" x=\"16\" y=\"52\">진료번호</text><path class=\"ar\" d=\"M10 59H120\"/><text class=\"t l\" x=\"16\" y=\"74\">환자번호</text><text class=\"t l\" x=\"16\" y=\"91\">진료일자</text><rect class=\"b\" x=\"200\" y=\"14\" width=\"110\" height=\"104\"/><rect class=\"h\" x=\"200\" y=\"14\" width=\"110\" height=\"22\"/><text class=\"k\" x=\"255\" y=\"30\">처방</text><text class=\"t l\" x=\"206\" y=\"52\">진료번호(FK)</text><text class=\"t l\" x=\"206\" y=\"69\">처방순번</text><path class=\"ar\" d=\"M200 76H310\"/><text class=\"t l\" x=\"206\" y=\"91\">약품코드</text><text class=\"t l\" x=\"206\" y=\"108\">수량</text><path class=\"ln\" d=\"M120 70H200\"/><path class=\"ln\" d=\"M125 64V76\"/><path class=\"ln\" d=\"M130 64V76\"/><path class=\"ln\" d=\"M200 63L190 70L200 77\"/><circle class=\"o\" cx=\"186\" cy=\"70\" r=\"4\"/></svg>",
+    "options": [
+      "처방의 주식별자는 두 개의 속성으로 이루어진 복합 식별자이다",
+      "진료와 처방은 부모의 주식별자가 자식의 주식별자에 포함되는 식별자 관계이다",
+      "진료번호를 알면 진료와 조인하지 않고도 처방에서 해당 처방 내역을 찾을 수 있다",
+      "처방은 진료가 등록되기 전에 먼저 등록될 수 있다"
+    ],
+    "answer": 4,
+    "exp": "진료번호가 처방의 주식별자에 포함되어 있고 진료 쪽 끝이 || 이므로, 부모인 진료가 먼저 있어야 처방을 등록할 수 있습니다.",
+    "why": [
+      "처방의 주식별자는 진료번호 + 처방순번입니다. 맞는 설명입니다.",
+      "부모의 주식별자인 진료번호가 처방의 주식별자에 들어 있고 관계선도 실선입니다. 맞는 설명입니다.",
+      "진료번호가 처방에도 있으므로 처방만 조회해도 됩니다. 맞는 설명입니다.",
+      ""
+    ]
+  },
+  {
+    "id": "x4-tx-1",
+    "exam": 4,
+    "unit": "tx",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "관계와 조인",
+    "q": "다음 ERD에서 부서가 정해지지 않은 사원까지 빠짐없이 사원명과 부서명을 조회하려고 한다. 가장 적절한 SQL은?",
+    "pic": "<svg viewBox=\"0 0 320 125\"><rect class=\"b\" x=\"10\" y=\"14\" width=\"110\" height=\"70\"/><rect class=\"h\" x=\"10\" y=\"14\" width=\"110\" height=\"22\"/><text class=\"k\" x=\"65\" y=\"30\">부서</text><text class=\"t l\" x=\"16\" y=\"52\">부서번호</text><path class=\"ar\" d=\"M10 59H120\"/><text class=\"t l\" x=\"16\" y=\"74\">부서명</text><rect class=\"b\" x=\"200\" y=\"14\" width=\"110\" height=\"87\"/><rect class=\"h\" x=\"200\" y=\"14\" width=\"110\" height=\"22\"/><text class=\"k\" x=\"255\" y=\"30\">사원</text><text class=\"t l\" x=\"206\" y=\"52\">사원번호</text><path class=\"ar\" d=\"M200 59H310\"/><text class=\"t l\" x=\"206\" y=\"74\">사원명</text><text class=\"t l\" x=\"206\" y=\"91\">부서번호(FK)</text><path class=\"ln\" d=\"M120 70H200\" stroke-dasharray=\"4 3\"/><path class=\"ln\" d=\"M125 64V76\"/><circle class=\"o\" cx=\"133\" cy=\"70\" r=\"4\"/><path class=\"ln\" d=\"M200 63L190 70L200 77\"/><circle class=\"o\" cx=\"186\" cy=\"70\" r=\"4\"/></svg>",
+    "options": [
+      "SELECT E.사원명, D.부서명\n  FROM 사원 E INNER JOIN 부서 D\n    ON E.부서번호 = D.부서번호",
+      "SELECT E.사원명, D.부서명\n  FROM 사원 E LEFT OUTER JOIN 부서 D\n    ON E.부서번호 = D.부서번호",
+      "SELECT E.사원명, D.부서명\n  FROM 사원 E RIGHT OUTER JOIN 부서 D\n    ON E.부서번호 = D.부서번호",
+      "SELECT E.사원명, D.부서명\n  FROM 사원 E CROSS JOIN 부서 D"
+    ],
+    "answer": 2,
+    "exp": "부서 쪽 끝에 ○가 있으므로 부서번호가 NULL인 사원이 있을 수 있습니다. 사원을 모두 남기려면 사원을 기준으로 하는 LEFT OUTER JOIN을 써야 합니다.",
+    "why": [
+      "INNER JOIN은 짝이 있는 행만 남기므로 부서번호가 NULL인 사원이 빠집니다.",
+      "",
+      "RIGHT OUTER JOIN은 부서를 모두 남깁니다. 부서가 없는 사원은 빠집니다.",
+      "CROSS JOIN은 모든 사원과 모든 부서를 짝지어 실제와 다른 조합까지 만듭니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE 부서 (부서번호 INT, 부서명 VARCHAR); CREATE TABLE 사원 (사원번호 INT, 사원명 VARCHAR, 부서번호 INT); INSERT INTO 부서 VALUES (10, '총무'), (20, '영업'); INSERT INTO 사원 VALUES (1, '가', 10), (2, '나', NULL);",
+      "pick": [
+        "SELECT E.사원명, D.부서명 FROM 사원 E INNER JOIN 부서 D ON E.부서번호 = D.부서번호 ORDER BY 1, 2",
+        "SELECT E.사원명, D.부서명 FROM 사원 E LEFT OUTER JOIN 부서 D ON E.부서번호 = D.부서번호 ORDER BY 1, 2",
+        "SELECT E.사원명, D.부서명 FROM 사원 E RIGHT OUTER JOIN 부서 D ON E.부서번호 = D.부서번호 ORDER BY 1, 2",
+        "SELECT E.사원명, D.부서명 FROM 사원 E CROSS JOIN 부서 D ORDER BY 1, 2"
+      ],
+      "want": "(가, 총무), (나, NULL)"
+    }
+  },
+  {
+    "id": "x4-norm-1",
+    "exam": 4,
+    "unit": "norm",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "제2정규형",
+    "q": "수강(학번, 과목코드, 학과명, 과목명, 성적) 테이블의 주식별자는 (학번, 과목코드)이다. 함수 종속이 아래와 같을 때 제2정규형으로 알맞게 나눈 것은? (밑줄 대신 #은 주식별자)",
+    "code": "학번 → 학과명\n과목코드 → 과목명\n(학번, 과목코드) → 성적",
+    "options": [
+      "학생(#학번, 학과명) / 과목(#과목코드, 과목명) / 수강(#학번, #과목코드, 성적)",
+      "학생(#학번, 학과명, 성적) / 과목(#과목코드, 과목명)",
+      "과목(#과목코드, 과목명) / 수강(#학번, #과목코드, 학과명, 성적)",
+      "학생(#학번, 학과명) / 과목(#과목코드, 과목명, 성적)"
+    ],
+    "answer": 1,
+    "exp": "학과명은 학번에만, 과목명은 과목코드에만 종속된 부분 함수 종속입니다. 둘을 각각 학생, 과목으로 떼어 내고 전체 키에 종속된 성적만 수강에 남깁니다.",
+    "why": [
+      "",
+      "성적은 학번과 과목코드가 모두 있어야 정해집니다. 학생에 두면 과목마다 다른 성적을 담을 수 없습니다.",
+      "학과명은 학번에만 종속되므로 수강에 남아 있으면 부분 함수 종속이 그대로입니다.",
+      "성적을 과목에 두면 학생마다 다른 성적을 담을 수 없습니다."
+    ]
+  },
+  {
+    "id": "x4-norm-2",
+    "exam": 4,
+    "unit": "norm",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "제3정규형",
+    "q": "다음 사원 테이블의 주식별자는 사번 하나이고, 부서코드가 정해지면 부서명과 부서위치가 정해진다. 이 테이블에 대한 설명으로 가장 적절한 것은?",
+    "code": "-- 사원(사번, 이름, 부서코드, 부서명, 부서위치): (101, '하린', 'D1', '영업', '서울'), (102, '준서', 'D1', '영업', '서울'), (103, '소율', 'D2', '개발', '판교')",
+    "options": [
+      "한 칸에 여러 값이 들어 있어 제1정규형도 만족하지 못한다",
+      "주식별자의 일부에만 종속된 속성이 있어 제2정규형을 만족하지 못한다",
+      "사번이 모든 속성을 결정하므로 제3정규형까지 만족한다",
+      "제2정규형은 만족하지만 이행 함수 종속이 있어 부서를 따로 분리해야 한다"
+    ],
+    "answer": 4,
+    "exp": "주식별자가 한 개짜리라 부분 함수 종속은 생길 수 없어 제2정규형은 만족합니다. 하지만 사번 → 부서코드 → 부서명·부서위치로 이어지는 이행 함수 종속이 있어 제3정규형은 아닙니다.",
+    "why": [
+      "모든 칸에 값이 하나씩만 들어 있으므로 제1정규형은 만족합니다.",
+      "주식별자가 사번 하나뿐이라 '일부'가 있을 수 없습니다.",
+      "부서명과 부서위치가 일반 속성인 부서코드에 종속되어 있어 제3정규형 위반입니다.",
+      ""
+    ]
+  },
+  {
+    "id": "x4-entity-1",
+    "exam": 4,
+    "unit": "entity",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "엔터티 분류",
+    "q": "다음 업무 설명에서 '강습신청' 엔터티에 대한 설명으로 가장 적절한 것은?",
+    "code": "[업무 설명]\n- 회원은 여러 강습을 신청할 수 있다.\n- 한 강습은 여러 회원이 신청할 수 있다.\n- 신청할 때마다 신청일시와 결제금액을 남긴다.",
+    "options": [
+      "물리적인 형태가 있고 오래 유지되는 유형 엔터티이다",
+      "회원과 강습의 다대다 관계를 풀어 주며, 발생 시점으로 보면 행위 엔터티이다",
+      "다른 엔터티의 도움 없이 스스로 생겨나는 기본(키) 엔터티이다",
+      "회원마다 값이 하나뿐이므로 회원 엔터티의 속성으로 두는 것이 알맞다"
+    ],
+    "answer": 2,
+    "exp": "신청은 회원과 강습이 먼저 있어야 생기고, 업무가 진행될 때마다 계속 쌓이는 행위 엔터티입니다. 또 회원과 강습 사이의 다대다 관계를 두 개의 일대다 관계로 풀어 줍니다.",
+    "why": [
+      "신청은 형태가 없는 사건입니다. 유형 엔터티의 예는 회원, 강사처럼 형태가 있는 것입니다.",
+      "",
+      "신청은 회원과 강습이 있어야 생기므로 스스로 생겨나는 기본 엔터티가 아닙니다.",
+      "회원 한 명이 여러 번 신청할 수 있으므로 회원의 속성 하나로 담을 수 없습니다."
+    ]
+  },
+  {
+    "id": "x4-entity-2",
+    "exam": 4,
+    "unit": "entity",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "속성 분류",
+    "q": "다음 ㉠~㉢의 속성을 특성에 따라 분류한 것으로 옳은 것은?",
+    "code": "㉠ 상품이 창고에 들어온 입고일자\n㉡ 상품을 구분하려고 새로 만든 일련번호\n㉢ 주문상세의 단가 × 수량을 모두 더한 주문총액",
+    "options": [
+      "㉠ 설계 속성, ㉡ 기본 속성, ㉢ 파생 속성",
+      "㉠ 기본 속성, ㉡ 파생 속성, ㉢ 설계 속성",
+      "㉠ 기본 속성, ㉡ 설계 속성, ㉢ 파생 속성",
+      "㉠ 파생 속성, ㉡ 설계 속성, ㉢ 기본 속성"
+    ],
+    "answer": 3,
+    "exp": "업무에서 원래 있던 입고일자는 기본 속성, 구분하려고 새로 만든 일련번호는 설계 속성, 다른 값을 계산해서 얻는 주문총액은 파생 속성입니다.",
+    "why": [
+      "㉠은 업무에 원래 있던 값이고 ㉡은 새로 만든 값이라 둘이 뒤바뀌었습니다.",
+      "㉡은 계산한 값이 아니라 새로 만든 번호이고, ㉢이 계산한 값입니다.",
+      "",
+      "㉠은 계산 없이 그대로 기록하는 값이고, ㉢이 다른 속성으로 계산하는 값입니다."
+    ]
+  },
+  {
+    "id": "x4-key-2",
+    "exam": 4,
+    "unit": "key",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "주식별자 특징",
+    "q": "회원 엔터티의 속성이 아래와 같을 때, 주식별자로 가장 적절한 것은?",
+    "code": "회원번호    가입할 때 하나씩 부여, 바뀌지 않음\n이메일      회원마다 다름, 회원이 바꿀 수 있음\n휴대폰번호  회원마다 다름, 입력하지 않아도 됨\n이름        같은 이름이 있을 수 있음",
+    "options": [
+      "회원번호",
+      "이메일",
+      "휴대폰번호",
+      "회원번호 + 이름"
+    ],
+    "answer": 1,
+    "exp": "주식별자는 유일성, 최소성, 불변성, 존재성을 모두 만족해야 합니다. 회원번호만 네 가지를 모두 만족합니다.",
+    "why": [
+      "",
+      "회원이 바꿀 수 있으므로 값이 변하지 않아야 한다는 불변성에 맞지 않습니다.",
+      "입력하지 않을 수 있으므로 반드시 값이 있어야 한다는 존재성에 맞지 않습니다.",
+      "회원번호만으로 구분되므로 꼭 필요한 최소의 속성만 써야 한다는 최소성에 맞지 않습니다."
+    ]
+  },
+  {
+    "id": "x4-tx-2",
+    "exam": 4,
+    "unit": "tx",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "NULL",
+    "q": "사원 테이블이 아래와 같을 때 다음 SQL의 결과로 옳은 것은?",
+    "code": "-- 사원(사번, 급여, 수당): (1, 300, NULL), (2, 200, 50), (3, NULL, 30)\nSELECT SUM(급여 + 수당), SUM(급여) + SUM(수당)\n  FROM 사원;",
+    "options": [
+      "580, 580",
+      "250, 580",
+      "250, 250",
+      "NULL, 580"
+    ],
+    "answer": 2,
+    "exp": "급여 + 수당은 한쪽이라도 NULL이면 NULL입니다. 그래서 첫 번째 값은 2번 사원의 250만 더해집니다. 두 번째 값은 컬럼별로 NULL을 빼고 더하므로 500 + 80 = 580입니다.",
+    "why": [
+      "행마다 먼저 더할 때 NULL이 섞인 1번, 3번 사원이 빠지므로 첫 번째 값은 580이 될 수 없습니다.",
+      "",
+      "SUM(급여)와 SUM(수당)은 각각 NULL만 빼고 더하므로 두 번째 값은 500 + 80입니다.",
+      "SUM은 NULL인 행을 빼고 더합니다. 값이 있는 행이 하나라도 있으면 결과는 NULL이 아닙니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE 사원 (사번 INT, 급여 INT, 수당 INT); INSERT INTO 사원 VALUES (1, 300, NULL), (2, 200, 50), (3, NULL, 30);",
+      "sql": "SELECT SUM(급여 + 수당), SUM(급여) + SUM(수당) FROM 사원"
+    }
+  },
+  {
+    "id": "x4-tx-3",
+    "exam": 4,
+    "unit": "tx",
+    "freq": "mid",
+    "subject": 1,
+    "topic": "인조 식별자",
+    "q": "주문상세의 주식별자를 (주문번호, 상품번호) 대신 새로 만든 주문상세번호 하나로 바꾸었다. 다른 제약조건은 추가하지 않았을 때 가장 적절한 설명은?",
+    "options": [
+      "같은 주문번호와 상품번호를 두 번 저장하면 주식별자 중복 오류가 난다",
+      "주문번호에 외래키가 있으면 같은 상품이 두 번 저장되는 것도 막아 준다",
+      "주문상세번호는 업무에서 원래 쓰던 값이므로 본질 식별자이다",
+      "주문상세번호만 다르면 같은 주문번호와 상품번호가 두 번 저장될 수 있다"
+    ],
+    "answer": 4,
+    "exp": "인조 식별자를 쓰면 주식별자는 새로 만든 번호의 중복만 막습니다. 업무상 중복을 막으려면 (주문번호, 상품번호)에 UNIQUE 제약을 따로 걸어야 합니다.",
+    "why": [
+      "주식별자는 주문상세번호뿐이라 번호가 다르면 오류가 나지 않습니다.",
+      "외래키는 부모에 있는 값인지만 확인하고 중복은 막지 않습니다.",
+      "업무에 없던 번호를 새로 만들었으므로 인조 식별자입니다.",
+      ""
+    ]
+  },
+  {
+    "id": "x4-sel-1",
+    "exam": 4,
+    "unit": "select",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "SELECT 실행 순서",
+    "q": "EMP(ENAME, DEPTNO, SAL) 테이블이 있을 때, 다음 중 실행하면 오류가 발생하는 SQL은?",
+    "options": [
+      "SELECT DEPTNO, SUM(SAL) AS TOT\n  FROM EMP\n GROUP BY DEPTNO\n ORDER BY TOT",
+      "SELECT DEPTNO, COUNT(*)\n  FROM EMP\n WHERE SAL > 100\n GROUP BY DEPTNO\nHAVING COUNT(*) > 1",
+      "SELECT DEPTNO, ENAME, SUM(SAL)\n  FROM EMP\n GROUP BY DEPTNO",
+      "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\n ORDER BY SUM(SAL) DESC"
+    ],
+    "answer": 3,
+    "exp": "GROUP BY를 쓰면 SELECT에는 GROUP BY에 적은 컬럼과 집계 함수만 쓸 수 있습니다. ENAME은 GROUP BY에 없고 집계 함수로 감싸지도 않아 오류입니다.",
+    "why": [
+      "ORDER BY는 SELECT 다음에 실행되므로 별칭 TOT를 쓸 수 있습니다.",
+      "WHERE로 행을 거르고, 묶은 뒤 HAVING으로 그룹을 거르는 올바른 순서입니다.",
+      "",
+      "GROUP BY를 쓴 SQL의 ORDER BY에는 SELECT에 없는 집계 함수도 쓸 수 있습니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, DEPTNO INT, SAL INT); INSERT INTO EMP VALUES ('A', 10, 100), ('B', 10, 200), ('C', 10, 300);",
+      "errs": [
+        "SELECT DEPTNO, SUM(SAL) AS TOT\n  FROM EMP\n GROUP BY DEPTNO\n ORDER BY TOT",
+        "SELECT DEPTNO, COUNT(*)\n  FROM EMP\n WHERE SAL > 100\n GROUP BY DEPTNO\nHAVING COUNT(*) > 1",
+        "SELECT DEPTNO, ENAME, SUM(SAL)\n  FROM EMP\n GROUP BY DEPTNO",
+        "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\n ORDER BY SUM(SAL) DESC"
+      ]
+    }
+  },
+  {
+    "id": "x4-sel-2",
+    "exam": 4,
+    "unit": "select",
+    "freq": "high",
+    "subject": 2,
+    "topic": "NULL 함수",
+    "q": "T 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- T(ID, A, B): (1, 10, NULL), (2, NULL, 20), (3, NULL, NULL), (4, 10, 10)\nSELECT SUM(COALESCE(A, B, 0) + NVL(NULLIF(A, B), 1))\n  FROM T;",
+    "options": [
+      "53",
+      "42",
+      "33",
+      "52"
+    ],
+    "answer": 1,
+    "exp": "행별로 1번 10 + 10 = 20, 2번 20 + 1 = 21, 3번 0 + 1 = 1, 4번 10 + 1 = 11입니다. 모두 더하면 53입니다. NULLIF(A, B)는 두 값이 같으면 NULL, 다르면 A를 돌려줍니다.",
+    "why": [
+      "",
+      "4번 행의 11이 빠진 값입니다. NULLIF(10, 10)은 NULL이지만 NVL이 1로 바꿔 줍니다.",
+      "1번 행의 20이 빠진 값입니다. B가 NULL이어도 COALESCE는 A의 10을 고릅니다.",
+      "3번 행의 1이 빠진 값입니다. A와 B가 모두 NULL이면 0 + 1이 됩니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (ID INT, A INT, B INT); INSERT INTO T VALUES (1, 10, NULL), (2, NULL, 20), (3, NULL, NULL), (4, 10, 10);",
+      "sql": "SELECT SUM(COALESCE(A, B, 0) + NVL(NULLIF(A, B), 1)) FROM T"
+    }
+  },
+  {
+    "id": "x4-sel-3",
+    "exam": 4,
+    "unit": "select",
+    "freq": "high",
+    "subject": 2,
+    "topic": "연산자 우선순위",
+    "q": "T 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- T(ID, GRADE, PT): (1, 'A', 50), (2, 'B', 90), (3, NULL, 80), (4, 'C', 70), (5, 'A', NULL)\nSELECT COUNT(*)\n  FROM T\n WHERE NOT (GRADE = 'A' OR PT < 75);",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "exp": "괄호 안이 참이면 NOT으로 거짓이 되고, 알 수 없음(NULL)이면 NOT을 붙여도 그대로 알 수 없음이라 제외됩니다. 괄호 안이 확실히 거짓인 2번 행만 남아 1입니다.",
+    "why": [
+      "2번 행은 GRADE가 'A'가 아니고 PT도 75 이상이라 조건을 만족합니다.",
+      "",
+      "3번 행까지 센 값입니다. GRADE가 NULL이라 비교 결과를 알 수 없어 제외됩니다.",
+      "4번 행도 센 값입니다. PT가 70이라 괄호 안이 참이고 NOT으로 거짓이 됩니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (ID INT, GRADE VARCHAR, PT INT); INSERT INTO T VALUES (1, 'A', 50), (2, 'B', 90), (3, NULL, 80), (4, 'C', 70), (5, 'A', NULL);",
+      "sql": "SELECT COUNT(*) FROM T WHERE NOT (GRADE = 'A' OR PT < 75)"
+    }
+  },
+  {
+    "id": "x4-sel-4",
+    "exam": 4,
+    "unit": "select",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "문자 함수",
+    "q": "Oracle에서 다음 SQL의 결과는?",
+    "code": "SELECT SUBSTR('SQLD-2026', INSTR('SQLD-2026', '-') + 1, 2)\n       || LENGTH(REPLACE('A B C', ' ', ''))\n  FROM DUAL;",
+    "options": [
+      "-23",
+      "205",
+      "263",
+      "203"
+    ],
+    "answer": 4,
+    "exp": "'-'는 5번째 글자이므로 6번째부터 2글자를 자르면 '20'입니다. 'A B C'에서 공백을 없애면 'ABC'로 길이는 3입니다. 둘을 이으면 203입니다.",
+    "why": [
+      "INSTR 결과에 1을 더하지 않고 '-'부터 자른 값입니다.",
+      "공백을 없애기 전 길이인 5를 붙인 값입니다.",
+      "자르는 위치가 틀렸습니다. '26'은 8번째 글자부터입니다.",
+      ""
+    ],
+    "check": {
+      "sql": "SELECT SUBSTR('SQLD-2026', INSTR('SQLD-2026', '-') + 1, 2)\n       || LENGTH(REPLACE('A B C', ' ', ''))"
+    }
+  },
+  {
+    "id": "x4-sel-5",
+    "exam": 4,
+    "unit": "select",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "날짜 연산",
+    "q": "Oracle에서 다음 SQL의 결과는?",
+    "code": "SELECT TO_CHAR(\n         TO_DATE('2026-03-01 06:00', 'YYYY-MM-DD HH24:MI')\n         - 1 + 1/24/2,\n         'YYYY-MM-DD HH24:MI')\n  FROM DUAL;",
+    "options": [
+      "2026-02-28 07:00",
+      "2026-02-28 06:02",
+      "2026-02-28 06:30",
+      "2026-03-01 06:30"
+    ],
+    "answer": 3,
+    "exp": "Oracle에서 날짜에 1을 더하고 빼면 하루입니다. 1/24는 1시간이고, 이를 2로 나누면 30분입니다. 하루 전으로 간 뒤 30분을 더하면 2026-02-28 06:30입니다.",
+    "why": [
+      "1/24만 더한 결과입니다. 2로 한 번 더 나눴으므로 30분입니다.",
+      "1/24/2를 2분으로 본 결과입니다. 2분은 2/24/60입니다.",
+      "",
+      "하루를 빼지 않은 결과입니다."
+    ],
+    "check": {
+      "sql": "SELECT strftime(TIMESTAMP '2026-03-01 06:00:00' - INTERVAL 1 DAY + to_seconds(86400.0 / 24 / 2), '%Y-%m-%d %H:%M')"
+    }
+  },
+  {
+    "id": "x4-sel-6",
+    "exam": 4,
+    "unit": "select",
+    "freq": "high",
+    "subject": 2,
+    "topic": "NULL",
+    "q": "NULL에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "NULL은 숫자 0이나 공백 한 칸과 같은 값으로 취급된다",
+      "NULL이 들어간 사칙 연산의 결과는 NULL이다",
+      "COUNT(컬럼)은 NULL을 세지 않지만 COUNT(*)는 모든 행을 센다",
+      "Oracle에서 오름차순으로 정렬하면 NULL은 기본적으로 맨 뒤에 나온다"
+    ],
+    "answer": 1,
+    "exp": "NULL은 '아직 정해지지 않은 값'으로, 0이나 공백과는 다릅니다. 0은 숫자이고 공백은 문자입니다.",
+    "why": [
+      "",
+      "10 + NULL은 NULL입니다. 맞는 설명입니다.",
+      "COUNT(*)는 행의 수를 세므로 NULL이 있어도 셉니다. 맞는 설명입니다.",
+      "Oracle은 정렬할 때 NULL을 가장 큰 값처럼 다룹니다. 맞는 설명입니다."
+    ]
+  },
+  {
+    "id": "x4-sel-7",
+    "exam": 4,
+    "unit": "select",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "ORDER BY",
+    "q": "T 테이블이 아래와 같을 때 다음 SQL의 결과로 나오는 NAME의 순서는?",
+    "code": "-- T(NAME, LV, AMT): ('가', 'GOLD', 300), ('나', 'VIP', 100), ('다', NULL, 500), ('라', 'VIP', 200), ('마', 'SILVER', 400)\nSELECT NAME\n  FROM T\n ORDER BY CASE LV WHEN 'VIP' THEN 1\n                  WHEN 'GOLD' THEN 2\n                  ELSE 3 END,\n          AMT DESC;",
+    "options": [
+      "나, 라, 가, 마, 다",
+      "라, 나, 가, 다, 마",
+      "다, 마, 가, 라, 나",
+      "라, 나, 가, 마, 다"
+    ],
+    "answer": 2,
+    "exp": "CASE로 VIP는 1, GOLD는 2, 나머지는 NULL까지 모두 3이 됩니다. 같은 번호 안에서는 AMT가 큰 순서이므로 VIP(라 200, 나 100), GOLD(가), 나머지(다 500, 마 400) 순서입니다.",
+    "why": [
+      "AMT를 오름차순으로 본 순서입니다. DESC이므로 큰 금액이 먼저입니다.",
+      "",
+      "CASE를 보지 않고 AMT만 큰 순서로 늘어놓은 결과에 가깝습니다. 먼저 CASE 값으로 정렬합니다.",
+      "LV가 NULL이면 맨 뒤라고 본 순서입니다. CASE의 ELSE로 3이 되어 '마'와 같은 묶음이고, AMT가 더 큽니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (NAME VARCHAR, LV VARCHAR, AMT INT); INSERT INTO T VALUES ('가', 'GOLD', 300), ('나', 'VIP', 100), ('다', NULL, 500), ('라', 'VIP', 200), ('마', 'SILVER', 400);",
+      "sql": "SELECT NAME FROM T ORDER BY CASE LV WHEN 'VIP' THEN 1 WHEN 'GOLD' THEN 2 ELSE 3 END, AMT DESC"
+    }
+  },
+  {
+    "id": "x4-grp-1",
+    "exam": 4,
+    "unit": "group",
+    "freq": "high",
+    "subject": 2,
+    "topic": "집계 함수와 NULL",
+    "q": "T 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- T(ID, DEPT, BONUS): (1, 'A', 100), (2, 'A', NULL), (3, 'B', 100), (4, 'B', 200), (5, NULL, 200)\nSELECT COUNT(*), COUNT(BONUS),\n       COUNT(DISTINCT BONUS), AVG(NVL(BONUS, 0))\n  FROM T;",
+    "options": [
+      "5, 4, 4, 150",
+      "5, 4, 2, 150",
+      "4, 4, 2, 120",
+      "5, 4, 2, 120"
+    ],
+    "answer": 4,
+    "exp": "전체 행은 5, BONUS가 NULL이 아닌 행은 4, 서로 다른 값은 100과 200으로 2입니다. NVL로 NULL을 0으로 바꾸면 600을 5행으로 나눠 평균은 120입니다.",
+    "why": [
+      "DISTINCT는 중복을 빼고 세므로 세 번째 값은 2입니다.",
+      "NULL을 뺀 4행으로 나눈 평균입니다. NVL로 0이 되었으므로 5행으로 나눕니다.",
+      "COUNT(*)는 NULL이 있는 행도 세므로 5입니다.",
+      ""
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (ID INT, DEPT VARCHAR, BONUS INT); INSERT INTO T VALUES (1, 'A', 100), (2, 'A', NULL), (3, 'B', 100), (4, 'B', 200), (5, NULL, 200);",
+      "sql": "SELECT COUNT(*), COUNT(BONUS), COUNT(DISTINCT BONUS), AVG(NVL(BONUS, 0)) FROM T"
+    }
+  },
+  {
+    "id": "x4-grp-2",
+    "exam": 4,
+    "unit": "group",
+    "freq": "high",
+    "subject": 2,
+    "topic": "WHERE와 HAVING",
+    "q": "SALES 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- SALES(REGION, PROD, AMT): ('서울', 'P1', 100), ('서울', 'P2', 200), ('서울', 'P1', 50), ('부산', 'P1', 300), ('부산', 'P2', NULL), ('대구', 'P2', 150), ('대구', 'P1', 150)\nSELECT REGION, SUM(AMT)\n  FROM SALES\n WHERE AMT >= 100\n GROUP BY REGION\nHAVING COUNT(*) >= 2\n ORDER BY REGION;",
+    "options": [
+      "(대구, 300), (서울, 300)",
+      "(대구, 300), (서울, 350)",
+      "(대구, 300), (부산, 300), (서울, 300)",
+      "(대구, 300), (부산, 300), (서울, 350)"
+    ],
+    "answer": 1,
+    "exp": "WHERE가 먼저 실행되어 50과 NULL인 행이 빠집니다. 남은 행은 서울 2건, 부산 1건, 대구 2건이므로 HAVING에서 부산이 빠지고 서울은 100 + 200 = 300입니다.",
+    "why": [
+      "",
+      "서울의 50까지 더한 값입니다. 50은 묶기 전에 WHERE에서 이미 빠졌습니다.",
+      "부산은 NULL 행이 WHERE에서 빠져 1건만 남으므로 HAVING을 통과하지 못합니다.",
+      "WHERE를 적용하지 않고 묶은 결과입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE SALES (REGION VARCHAR, PROD VARCHAR, AMT INT); INSERT INTO SALES VALUES ('서울', 'P1', 100), ('서울', 'P2', 200), ('서울', 'P1', 50), ('부산', 'P1', 300), ('부산', 'P2', NULL), ('대구', 'P2', 150), ('대구', 'P1', 150);",
+      "sql": "SELECT REGION, SUM(AMT)\n  FROM SALES\n WHERE AMT >= 100\n GROUP BY REGION\nHAVING COUNT(*) >= 2\n ORDER BY REGION"
+    }
+  },
+  {
+    "id": "x4-grp-3",
+    "exam": 4,
+    "unit": "group",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "HAVING",
+    "q": "EMP(ENAME, DEPTNO, SAL)에서 부서의 평균 급여가 전체 사원의 평균 급여보다 높은 부서번호를 구하는 SQL로 옳은 것은?",
+    "options": [
+      "SELECT DEPTNO\n  FROM EMP\n WHERE SAL > (SELECT AVG(SAL) FROM EMP)\n GROUP BY DEPTNO",
+      "SELECT DEPTNO\n  FROM EMP\n WHERE AVG(SAL) > (SELECT AVG(SAL) FROM EMP)\n GROUP BY DEPTNO",
+      "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\nHAVING AVG(SAL) > (SELECT AVG(SAL) FROM EMP)",
+      "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\nHAVING SAL > (SELECT AVG(SAL) FROM EMP)"
+    ],
+    "answer": 3,
+    "exp": "부서별 평균은 묶은 뒤에야 알 수 있으므로 HAVING에서 비교합니다. 전체 평균은 서브쿼리로 구합니다.",
+    "why": [
+      "급여가 전체 평균보다 높은 사원이 한 명이라도 있는 부서를 구합니다. 부서 평균을 비교하는 것이 아닙니다.",
+      "WHERE는 묶기 전에 실행되므로 집계 함수를 쓸 수 없어 오류입니다.",
+      "",
+      "SAL은 GROUP BY에 없는 컬럼이라 HAVING에 그대로 쓰면 오류입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, DEPTNO INT, SAL INT); INSERT INTO EMP VALUES ('A', 10, 100), ('B', 10, 400), ('C', 20, 300), ('D', 20, 500), ('E', 30, 250);",
+      "pick": [
+        "SELECT DEPTNO\n  FROM EMP\n WHERE SAL > (SELECT AVG(SAL) FROM EMP)\n GROUP BY DEPTNO ORDER BY 1",
+        "SELECT DEPTNO\n  FROM EMP\n WHERE AVG(SAL) > (SELECT AVG(SAL) FROM EMP)\n GROUP BY DEPTNO ORDER BY 1",
+        "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\nHAVING AVG(SAL) > (SELECT AVG(SAL) FROM EMP) ORDER BY 1",
+        "SELECT DEPTNO\n  FROM EMP\n GROUP BY DEPTNO\nHAVING SAL > (SELECT AVG(SAL) FROM EMP) ORDER BY 1"
+      ],
+      "want": "20"
+    }
+  },
+  {
+    "id": "x4-join-1",
+    "exam": 4,
+    "unit": "join",
+    "freq": "high",
+    "subject": 2,
+    "topic": "LEFT OUTER JOIN",
+    "q": "M, O, D 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- M(ID, NAME): (1, '가'), (2, '나'), (3, '다')\n-- O(OID, MID): (10, 1), (11, 1), (12, 2), (13, NULL)\n-- D(OID, QTY): (10, 1), (10, 2), (12, 3), (14, 5)\nSELECT COUNT(*)\n  FROM M LEFT OUTER JOIN O ON M.ID = O.MID\n         LEFT OUTER JOIN D ON O.OID = D.OID;",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "exp": "회원 1은 주문 10(상세 2건)과 주문 11(상세 없음)로 3행, 회원 2는 주문 12로 1행, 회원 3은 주문이 없어도 1행이 남습니다. 모두 5행입니다.",
+    "why": [
+      "INNER JOIN으로 짝이 있는 행만 센 값입니다.",
+      "상세가 없는 주문 11이나 주문이 없는 회원 3 중 하나를 빠뜨린 값입니다.",
+      "",
+      "회원이 없는 주문 13까지 센 값입니다. M이 기준이므로 M과 짝이 없는 주문은 나오지 않습니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE M (ID INT, NAME VARCHAR); INSERT INTO M VALUES (1, '가'), (2, '나'), (3, '다'); CREATE TABLE O (OID INT, MID INT); INSERT INTO O VALUES (10, 1), (11, 1), (12, 2), (13, NULL); CREATE TABLE D (OID INT, QTY INT); INSERT INTO D VALUES (10, 1), (10, 2), (12, 3), (14, 5);",
+      "sql": "SELECT COUNT(*) FROM M LEFT OUTER JOIN O ON M.ID = O.MID LEFT OUTER JOIN D ON O.OID = D.OID"
+    }
+  },
+  {
+    "id": "x4-join-2",
+    "exam": 4,
+    "unit": "join",
+    "freq": "high",
+    "subject": 2,
+    "topic": "OUTER JOIN 조건 위치",
+    "q": "A, B 테이블이 아래와 같을 때, 다음 중 나머지 셋과 결과가 다른 SQL은?",
+    "code": "-- A(ID, NAME): (1, '가'), (2, '나'), (3, '다')\n-- B(ID, ST): (1, 'Y'), (2, 'N')",
+    "options": [
+      "SELECT A.ID\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID\n WHERE B.ST = 'Y'",
+      "SELECT A.ID\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID AND B.ST = 'Y'",
+      "SELECT A.ID\n  FROM A INNER JOIN B\n    ON A.ID = B.ID AND B.ST = 'Y'",
+      "SELECT A.ID\n  FROM A, B\n WHERE A.ID = B.ID AND B.ST = 'Y'"
+    ],
+    "answer": 2,
+    "exp": "ON에 적은 조건은 짝을 찾을 때만 쓰이므로 A의 1, 2, 3이 모두 남습니다. WHERE에 적으면 조인이 끝난 뒤 B.ST가 'Y'가 아닌 행을 버려 INNER JOIN과 같은 1만 남습니다.",
+    "why": [
+      "짝이 없어 B.ST가 NULL인 행을 WHERE가 버리므로 1만 남습니다.",
+      "",
+      "INNER JOIN은 ON의 조건에 맞는 짝만 남기므로 1만 나옵니다.",
+      "옛 방식의 내부 조인입니다. 두 조건을 모두 만족하는 1만 나옵니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE A (ID INT, NAME VARCHAR); INSERT INTO A VALUES (1, '가'), (2, '나'), (3, '다'); CREATE TABLE B (ID INT, ST VARCHAR); INSERT INTO B VALUES (1, 'Y'), (2, 'N');",
+      "sqls": [
+        "SELECT A.ID\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID\n WHERE B.ST = 'Y' ORDER BY A.ID",
+        "SELECT A.ID\n  FROM A LEFT OUTER JOIN B\n    ON A.ID = B.ID AND B.ST = 'Y' ORDER BY A.ID",
+        "SELECT A.ID\n  FROM A INNER JOIN B\n    ON A.ID = B.ID AND B.ST = 'Y' ORDER BY A.ID",
+        "SELECT A.ID\n  FROM A, B\n WHERE A.ID = B.ID AND B.ST = 'Y' ORDER BY A.ID"
+      ]
+    }
+  },
+  {
+    "id": "x4-join-3",
+    "exam": 4,
+    "unit": "join",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "Oracle 외부 조인",
+    "q": "A, B 테이블이 아래와 같을 때 Oracle에서 다음 SQL의 결과는?",
+    "code": "-- A(ID, NAME): (1, '가'), (2, '나'), (3, '다'), (4, '라')\n-- B(ID, ST): (1, 'Y'), (2, 'N'), (4, 'Y'), (4, 'N')\nSELECT A.ID\n  FROM A, B\n WHERE A.ID = B.ID(+)\n   AND B.ST(+) = 'Y'\n   AND B.ID IS NULL\n ORDER BY A.ID;",
+    "options": [
+      "2, 3",
+      "3",
+      "2, 3, 4",
+      "결과 없음"
+    ],
+    "answer": 1,
+    "exp": "B.ST(+) = 'Y'이므로 ST가 'Y'인 B의 행만 짝으로 찾습니다. 1과 4는 짝이 있고, 2(ST가 'N')와 3은 짝이 없어 B.ID가 NULL입니다. B.ID IS NULL로 짝이 없는 2, 3만 남습니다.",
+    "why": [
+      "",
+      "2번도 ST가 'N'이라 짝으로 인정되지 않으므로 결과에 나옵니다.",
+      "4번은 ST가 'Y'인 짝이 있으므로 B.ID가 NULL이 아닙니다.",
+      "외부 조인이므로 짝이 없는 A의 행도 남고, 그 행의 B.ID가 NULL입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE A (ID INT); INSERT INTO A VALUES (1), (2), (3), (4); CREATE TABLE B (ID INT, ST VARCHAR); INSERT INTO B VALUES (1, 'Y'), (2, 'N'), (4, 'Y'), (4, 'N');",
+      "sql": "SELECT A.ID FROM A LEFT JOIN B ON A.ID = B.ID AND B.ST = 'Y' WHERE B.ID IS NULL ORDER BY A.ID"
+    }
+  },
+  {
+    "id": "x4-join-4",
+    "exam": 4,
+    "unit": "join",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "조인 종류",
+    "q": "조인에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "테이블 N개를 카티션 곱 없이 모두 연결하려면 조인 조건이 최소 N-1개 필요하다",
+      "BETWEEN이나 부등호를 조인 조건으로 쓰는 조인을 NON-EQUI JOIN이라고 한다",
+      "FULL OUTER JOIN은 양쪽 테이블에서 짝이 없는 행도 모두 보여준다",
+      "조인은 기본키와 외래키 사이에서만 할 수 있어 일반 컬럼은 조인 조건으로 쓸 수 없다"
+    ],
+    "answer": 4,
+    "exp": "조인은 보통 기본키와 외래키로 하지만, 비교할 수 있는 값이라면 일반 컬럼으로도 조인할 수 있습니다.",
+    "why": [
+      "테이블 3개라면 조인 조건이 최소 2개 필요합니다. 맞는 설명입니다.",
+      "급여가 등급 구간에 들어가는지 비교하는 조인이 대표적입니다. 맞는 설명입니다.",
+      "LEFT와 RIGHT OUTER JOIN의 결과를 합친 것과 같습니다. 맞는 설명입니다.",
+      ""
+    ]
+  },
+  {
+    "id": "x4-join-5",
+    "exam": 4,
+    "unit": "join",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "USING",
+    "q": "EMP(EMPNO, ENAME, DEPTNO)와 DEPT(DEPTNO, DNAME)가 있을 때, Oracle에서 실행하면 오류가 발생하는 SQL은?",
+    "options": [
+      "SELECT DEPTNO, E.ENAME, D.DNAME\n  FROM EMP E JOIN DEPT D USING (DEPTNO)",
+      "SELECT E.DEPTNO, E.ENAME, D.DNAME\n  FROM EMP E JOIN DEPT D USING (DEPTNO)",
+      "SELECT E.DEPTNO, E.ENAME, D.DNAME\n  FROM EMP E JOIN DEPT D\n    ON E.DEPTNO = D.DEPTNO",
+      "SELECT DEPTNO, E.ENAME, D.DNAME\n  FROM EMP E NATURAL JOIN DEPT D"
+    ],
+    "answer": 2,
+    "exp": "USING에 적은 컬럼은 하나로 합쳐지므로 앞에 테이블 별칭을 붙일 수 없습니다. E.DEPTNO라고 쓰면 Oracle에서 오류가 납니다.",
+    "why": [
+      "USING에 쓴 DEPTNO에 별칭을 붙이지 않았으므로 올바릅니다.",
+      "",
+      "ON을 쓴 조인에서는 두 테이블에 모두 있는 컬럼에 별칭을 붙여야 합니다. 올바른 SQL입니다.",
+      "NATURAL JOIN의 공통 컬럼도 별칭 없이 써야 하고, 그렇게 썼으므로 올바릅니다."
+    ]
+  },
+  {
+    "id": "x4-sub-1",
+    "exam": 4,
+    "unit": "sub",
+    "freq": "high",
+    "subject": 2,
+    "topic": "IN, NOT IN과 NULL",
+    "q": "C, O 테이블이 아래와 같을 때 ㉠, ㉡, ㉢의 결과를 순서대로 나열한 것은?",
+    "code": "-- C(CID, NAME): (1, '가'), (2, '나'), (3, '다')\n-- O(OID, CID): (101, 1), (102, NULL)\n㉠ SELECT COUNT(*) FROM C\n    WHERE CID NOT IN (SELECT CID FROM O);\n㉡ SELECT COUNT(*) FROM C\n    WHERE NOT EXISTS (SELECT 1 FROM O\n                       WHERE O.CID = C.CID);\n㉢ SELECT COUNT(*) FROM C LEFT JOIN O\n       ON C.CID = O.CID\n    WHERE O.OID IS NULL;",
+    "options": [
+      "0, 2, 2",
+      "2, 2, 2",
+      "0, 0, 2",
+      "2, 2, 3"
+    ],
+    "answer": 1,
+    "exp": "㉠은 서브쿼리에 NULL이 있어 NOT IN이 참이 될 수 없으므로 0입니다. ㉡과 ㉢은 짝이 되는 주문이 있는지만 보므로 주문이 없는 2, 3번 고객 2명입니다.",
+    "why": [
+      "",
+      "NOT IN 목록에 NULL이 있으면 'NULL과 다르다'를 알 수 없어 한 행도 나오지 않습니다.",
+      "NOT EXISTS는 짝이 있는지만 확인하므로 NULL의 영향을 받지 않습니다.",
+      "㉢에서 1번 고객은 주문과 짝이 있어 빠지므로 2명입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE C (CID INT, NAME VARCHAR); INSERT INTO C VALUES (1, '가'), (2, '나'), (3, '다'); CREATE TABLE O (OID INT, CID INT); INSERT INTO O VALUES (101, 1), (102, NULL);",
+      "sql": "SELECT (SELECT COUNT(*) FROM C WHERE CID NOT IN (SELECT CID FROM O)), (SELECT COUNT(*) FROM C WHERE NOT EXISTS (SELECT 1 FROM O WHERE O.CID = C.CID)), (SELECT COUNT(*) FROM C LEFT JOIN O ON C.CID = O.CID WHERE O.OID IS NULL)"
+    }
+  },
+  {
+    "id": "x4-sub-2",
+    "exam": 4,
+    "unit": "sub",
+    "freq": "high",
+    "subject": 2,
+    "topic": "연관 서브쿼리",
+    "q": "EMP 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- EMP(ENAME, DEPTNO, SAL): ('A', 10, 100), ('B', 10, 300), ('C', 20, 200), ('D', 20, 200), ('E', 30, 400), ('F', 30, 100), ('G', 30, 250)\nSELECT ENAME\n  FROM EMP E\n WHERE SAL > (SELECT AVG(SAL)\n                FROM EMP\n               WHERE DEPTNO = E.DEPTNO)\n ORDER BY ENAME;",
+    "options": [
+      "B, E, G",
+      "B, C, D, E",
+      "B, E",
+      "E"
+    ],
+    "answer": 3,
+    "exp": "사원마다 자기 부서의 평균과 비교합니다. 평균은 10번 200, 20번 200, 30번 250입니다. 평균보다 큰 사원은 B(300)와 E(400)뿐입니다.",
+    "why": [
+      "G의 급여 250은 30번 부서 평균 250과 같습니다. > 이므로 같은 값은 빠집니다.",
+      "C와 D는 20번 부서 평균 200과 같아서 빠집니다.",
+      "",
+      "B도 10번 부서 평균 200보다 급여가 높으므로 포함됩니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, DEPTNO INT, SAL INT); INSERT INTO EMP VALUES ('A', 10, 100), ('B', 10, 300), ('C', 20, 200), ('D', 20, 200), ('E', 30, 400), ('F', 30, 100), ('G', 30, 250);",
+      "sql": "SELECT ENAME\n  FROM EMP E\n WHERE SAL > (SELECT AVG(SAL)\n                FROM EMP\n               WHERE DEPTNO = E.DEPTNO)\n ORDER BY ENAME"
+    }
+  },
+  {
+    "id": "x4-sub-3",
+    "exam": 4,
+    "unit": "sub",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "ANY와 ALL",
+    "q": "30번 부서의 모든 사원보다 급여가 높은 사원을 구하려고 한다. ㉠에 들어갈 내용으로 옳은 것은?",
+    "code": "SELECT ENAME\n  FROM EMP\n WHERE SAL ( ㉠ ) (SELECT SAL\n                     FROM EMP\n                    WHERE DEPTNO = 30);",
+    "options": [
+      "> ANY",
+      "> ALL",
+      "< ALL",
+      "= ANY"
+    ],
+    "answer": 2,
+    "exp": "> ALL은 서브쿼리의 모든 값보다 커야 참입니다. 즉 가장 큰 값보다 커야 합니다.",
+    "why": [
+      "> ANY는 하나보다만 크면 참입니다. 30번 부서의 가장 적은 급여보다 많기만 하면 나옵니다.",
+      "",
+      "< ALL은 모든 값보다 작아야 참이므로 급여가 가장 낮은 쪽을 찾습니다.",
+      "= ANY는 IN과 같습니다. 30번 부서에 있는 급여와 같은 사원을 찾습니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, DEPTNO INT, SAL INT); INSERT INTO EMP VALUES ('A', 10, 100), ('B', 10, 300), ('C', 20, 500), ('D', 30, 200), ('E', 30, 400);",
+      "pick": [
+        "SELECT ENAME FROM EMP WHERE SAL > ANY (SELECT SAL FROM EMP WHERE DEPTNO = 30) ORDER BY 1",
+        "SELECT ENAME FROM EMP WHERE SAL > ALL (SELECT SAL FROM EMP WHERE DEPTNO = 30) ORDER BY 1",
+        "SELECT ENAME FROM EMP WHERE SAL < ALL (SELECT SAL FROM EMP WHERE DEPTNO = 30) ORDER BY 1",
+        "SELECT ENAME FROM EMP WHERE SAL = ANY (SELECT SAL FROM EMP WHERE DEPTNO = 30) ORDER BY 1"
+      ],
+      "want": "C"
+    }
+  },
+  {
+    "id": "x4-sub-4",
+    "exam": 4,
+    "unit": "sub",
+    "freq": "high",
+    "subject": 2,
+    "topic": "집합 연산 순서",
+    "q": "A, B, D 테이블이 아래와 같을 때 ㉠과 ㉡의 결과 행 수를 순서대로 나열한 것은?",
+    "code": "-- A(C1): (1), (1), (2)\n-- B(C1): (2), (3)\n-- D(C1): (3), (4)\n㉠ SELECT C1 FROM A UNION ALL\n   SELECT C1 FROM B UNION\n   SELECT C1 FROM D;\n㉡ SELECT C1 FROM A UNION\n   SELECT C1 FROM B UNION ALL\n   SELECT C1 FROM D;",
+    "options": [
+      "4, 4",
+      "5, 4",
+      "7, 5",
+      "4, 5"
+    ],
+    "answer": 4,
+    "exp": "집합 연산은 위에서 아래로 차례로 실행됩니다. ㉠은 마지막 UNION이 전체에서 중복을 없애 1, 2, 3, 4의 4행입니다. ㉡은 먼저 1, 2, 3으로 줄인 뒤 UNION ALL로 3, 4를 그대로 붙여 5행입니다.",
+    "why": [
+      "㉡의 마지막은 UNION ALL이라 3이 두 번 남아 5행입니다.",
+      "두 결과가 뒤바뀌었습니다. 마지막 연산이 UNION인 쪽이 중복을 모두 없앱니다.",
+      "㉠에서 중복을 하나도 없애지 않은 값입니다. 마지막 UNION이 중복을 없앱니다.",
+      ""
+    ],
+    "check": {
+      "setup": "CREATE TABLE A (C1 INT); INSERT INTO A VALUES (1), (1), (2); CREATE TABLE B (C1 INT); INSERT INTO B VALUES (2), (3); CREATE TABLE D (C1 INT); INSERT INTO D VALUES (3), (4);",
+      "sql": "SELECT (SELECT COUNT(*) FROM (SELECT C1 FROM A UNION ALL SELECT C1 FROM B UNION SELECT C1 FROM D)), (SELECT COUNT(*) FROM (SELECT C1 FROM A UNION SELECT C1 FROM B UNION ALL SELECT C1 FROM D))"
+    }
+  },
+  {
+    "id": "x4-sub-5",
+    "exam": 4,
+    "unit": "sub",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "뷰",
+    "q": "뷰(View)에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "뷰는 만들 때의 데이터를 따로 저장하므로 원본 테이블이 바뀌어도 조회 결과는 그대로다",
+      "복잡한 SQL을 뷰로 만들어 두면 이름만으로 간단하게 조회할 수 있다",
+      "보여주고 싶지 않은 컬럼을 빼고 뷰를 만들어 보안에 활용할 수 있다",
+      "원본 테이블의 구조가 바뀌어도 뷰를 쓰는 프로그램은 고치지 않아도 될 수 있다"
+    ],
+    "answer": 1,
+    "exp": "일반적인 뷰는 데이터를 저장하지 않고 SELECT 문만 저장합니다. 조회할 때마다 원본 테이블을 읽으므로 원본이 바뀌면 결과도 바뀝니다.",
+    "why": [
+      "",
+      "뷰의 장점인 편리성입니다. 맞는 설명입니다.",
+      "뷰의 장점인 보안성입니다. 맞는 설명입니다.",
+      "뷰의 장점인 독립성입니다. 맞는 설명입니다."
+    ]
+  },
+  {
+    "id": "x4-win-1",
+    "exam": 4,
+    "unit": "window",
+    "freq": "high",
+    "subject": 2,
+    "topic": "RANK",
+    "q": "EMP 테이블이 아래와 같을 때 다음 SQL의 결과는?",
+    "code": "-- EMP(ENAME, DEPTNO, SAL): ('A', 10, 300), ('B', 10, 300), ('C', 10, 200), ('D', 20, 500), ('E', 20, 400), ('F', 20, 400)\nSELECT COUNT(*)\n  FROM (SELECT ENAME,\n               RANK() OVER (PARTITION BY DEPTNO\n                            ORDER BY SAL DESC) AS RK\n          FROM EMP) X\n WHERE RK <= 2;",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 3,
+    "exp": "10번 부서는 A 1위, B 1위, C 3위라서 2명입니다. 20번 부서는 D 1위, E와 F가 공동 2위라서 3명입니다. 모두 5입니다.",
+    "why": [
+      "부서를 나누지 않고 전체에서 순위를 매긴 결과입니다. PARTITION BY DEPTNO가 있으므로 부서마다 따로 매깁니다.",
+      "부서마다 2명씩만 센 값으로 ROW_NUMBER의 결과입니다. RANK는 동점을 같은 순위로 봅니다.",
+      "",
+      "DENSE_RANK였다면 C가 2위가 되어 6입니다. RANK는 공동 1위 두 명 다음을 3위로 매깁니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, DEPTNO INT, SAL INT); INSERT INTO EMP VALUES ('A', 10, 300), ('B', 10, 300), ('C', 10, 200), ('D', 20, 500), ('E', 20, 400), ('F', 20, 400);",
+      "sql": "SELECT COUNT(*)\n  FROM (SELECT ENAME,\n               RANK() OVER (PARTITION BY DEPTNO\n                            ORDER BY SAL DESC) AS RK\n          FROM EMP) X\n WHERE RK <= 2"
+    }
+  },
+  {
+    "id": "x4-win-2",
+    "exam": 4,
+    "unit": "window",
+    "freq": "high",
+    "subject": 2,
+    "topic": "ROLLUP과 CUBE",
+    "q": "SALES 테이블이 아래와 같을 때 ㉠과 ㉡의 결과 행 수를 순서대로 나열한 것은?",
+    "code": "-- SALES(YR, QTR, AMT): (2025, 1, 10), (2025, 2, 20), (2026, 1, 30)\n㉠ SELECT YR, QTR, SUM(AMT) FROM SALES\n    GROUP BY ROLLUP (YR, QTR);\n㉡ SELECT YR, QTR, SUM(AMT) FROM SALES\n    GROUP BY CUBE (YR, QTR);",
+    "options": [
+      "6, 7",
+      "6, 8",
+      "5, 8",
+      "3, 8"
+    ],
+    "answer": 2,
+    "exp": "ROLLUP(YR, QTR)은 연도·분기별 3행, 연도별 소계 2행, 전체 합계 1행으로 6행입니다. CUBE는 여기에 분기별 소계 2행이 더해져 8행입니다.",
+    "why": [
+      "CUBE에 더해지는 분기별 소계는 1분기와 2분기로 2행입니다.",
+      "",
+      "ROLLUP에서 전체 합계 1행을 빠뜨린 값입니다.",
+      "3은 소계 없이 GROUP BY YR, QTR만 했을 때의 행 수입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE SALES (YR INT, QTR INT, AMT INT); INSERT INTO SALES VALUES (2025, 1, 10), (2025, 2, 20), (2026, 1, 30);",
+      "sql": "SELECT (SELECT COUNT(*) FROM (SELECT YR, QTR, SUM(AMT) FROM SALES GROUP BY ROLLUP (YR, QTR))), (SELECT COUNT(*) FROM (SELECT YR, QTR, SUM(AMT) FROM SALES GROUP BY CUBE (YR, QTR)))"
+    }
+  },
+  {
+    "id": "x4-win-3",
+    "exam": 4,
+    "unit": "window",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "GROUPING SETS",
+    "q": "EMP 테이블에서 아래와 같은 결과를 얻었다. ㉠에 들어갈 내용으로 옳은 것은?",
+    "code": "-- EMP(DEPTNO, JOB, SAL): (10, 'CLERK', 100), (10, 'MANAGER', 200), (20, 'CLERK', 150), (20, 'MANAGER', 350)\n-- 결과(DEPTNO, JOB, TOT): (10, NULL, 300), (20, NULL, 500), (NULL, 'CLERK', 250), (NULL, 'MANAGER', 550)\nSELECT DEPTNO, JOB, SUM(SAL) AS TOT\n  FROM EMP\n GROUP BY ( ㉠ )\n ORDER BY DEPTNO, JOB;",
+    "options": [
+      "ROLLUP (DEPTNO, JOB)",
+      "CUBE (DEPTNO, JOB)",
+      "GROUPING SETS ((DEPTNO, JOB), ())",
+      "GROUPING SETS (DEPTNO, JOB)"
+    ],
+    "answer": 4,
+    "exp": "결과에는 부서별 소계 2행과 업무별 소계 2행만 있고, 부서·업무별 행이나 전체 합계는 없습니다. 원하는 묶음만 골라 쓰는 GROUPING SETS (DEPTNO, JOB)입니다.",
+    "why": [
+      "ROLLUP은 부서·업무별 행과 전체 합계도 만들고, 업무별 소계는 만들지 않습니다.",
+      "CUBE는 부서·업무별 행과 전체 합계까지 모두 만들어 9행이 됩니다.",
+      "부서·업무별 행과 전체 합계만 만듭니다. 결과에 있는 소계가 나오지 않습니다.",
+      ""
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (DEPTNO INT, JOB VARCHAR, SAL INT); INSERT INTO EMP VALUES (10, 'CLERK', 100), (10, 'MANAGER', 200), (20, 'CLERK', 150), (20, 'MANAGER', 350);",
+      "pick": [
+        "SELECT DEPTNO, JOB, SUM(SAL) FROM EMP GROUP BY ROLLUP (DEPTNO, JOB) ORDER BY DEPTNO, JOB",
+        "SELECT DEPTNO, JOB, SUM(SAL) FROM EMP GROUP BY CUBE (DEPTNO, JOB) ORDER BY DEPTNO, JOB",
+        "SELECT DEPTNO, JOB, SUM(SAL) FROM EMP GROUP BY GROUPING SETS ((DEPTNO, JOB), ()) ORDER BY DEPTNO, JOB",
+        "SELECT DEPTNO, JOB, SUM(SAL) FROM EMP GROUP BY GROUPING SETS (DEPTNO, JOB) ORDER BY DEPTNO, JOB"
+      ],
+      "want": "(10, NULL, 300), (20, NULL, 500), (NULL, CLERK, 250), (NULL, MANAGER, 550)"
+    }
+  },
+  {
+    "id": "x4-win-4",
+    "exam": 4,
+    "unit": "window",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "윈도우 함수",
+    "q": "윈도우 함수에 대한 설명으로 가장 적절한 것은?",
+    "options": [
+      "GROUP BY와 달리 결과의 행 수를 줄이지 않고 행마다 계산한 값을 보여준다",
+      "OVER 절 안에는 PARTITION BY를 반드시 써야 한다",
+      "WHERE 절에 바로 써서 순위가 높은 행만 걸러 낼 수 있다",
+      "RANK 함수는 동점이 있어도 다음 순위를 건너뛰지 않는다"
+    ],
+    "answer": 1,
+    "exp": "윈도우 함수는 행을 묶어 없애지 않고 각 행 옆에 순위나 누적 합계 같은 값을 붙여 줍니다.",
+    "why": [
+      "",
+      "PARTITION BY는 생략할 수 있습니다. 생략하면 전체를 한 묶음으로 봅니다.",
+      "윈도우 함수는 WHERE보다 나중에 계산되므로 바로 쓸 수 없습니다. 인라인 뷰로 감싼 뒤 바깥에서 거릅니다.",
+      "RANK는 1, 1, 3처럼 건너뜁니다. 건너뛰지 않는 것은 DENSE_RANK입니다."
+    ]
+  },
+  {
+    "id": "x4-win-5",
+    "exam": 4,
+    "unit": "window",
+    "freq": "high",
+    "subject": 2,
+    "topic": "ROWNUM",
+    "q": "Oracle에서 EMP 테이블의 행이 아래 순서대로 읽힌다고 할 때 다음 SQL의 결과는?",
+    "code": "-- EMP(ENAME, SAL): ('A', 100), ('B', 300), ('C', 500), ('D', 200)\nSELECT ENAME\n  FROM EMP\n WHERE ROWNUM <= 2\n ORDER BY SAL DESC;",
+    "options": [
+      "C, B",
+      "B, A",
+      "A, B",
+      "C, D"
+    ],
+    "answer": 2,
+    "exp": "WHERE가 ORDER BY보다 먼저 실행됩니다. 먼저 읽은 A, B 두 행만 남긴 다음 급여가 큰 순서로 정렬하므로 B, A입니다.",
+    "why": [
+      "급여가 가장 높은 두 명입니다. 이 결과를 얻으려면 정렬한 인라인 뷰 바깥에서 ROWNUM을 써야 합니다.",
+      "",
+      "A와 B가 남는 것은 맞지만 SAL DESC로 정렬하므로 급여가 큰 B가 먼저입니다.",
+      "정렬한 뒤에 두 행을 고른 것도, 먼저 읽은 두 행도 아닙니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, SAL INT); INSERT INTO EMP VALUES ('A', 100), ('B', 300), ('C', 500), ('D', 200);",
+      "sql": "SELECT ENAME FROM (SELECT * FROM EMP LIMIT 2) ORDER BY SAL DESC"
+    }
+  },
+  {
+    "id": "x4-win-6",
+    "exam": 4,
+    "unit": "window",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "PERCENT_RANK와 CUME_DIST",
+    "q": "T 테이블이 아래와 같을 때, 다음 SQL의 결과에서 ID가 2인 행의 PR과 CD 값을 순서대로 나열한 것은?",
+    "code": "-- T(ID, SAL): (1, 100), (2, 200), (3, 200), (4, 300), (5, 400)\nSELECT ID,\n       PERCENT_RANK() OVER (ORDER BY SAL) AS PR,\n       CUME_DIST() OVER (ORDER BY SAL) AS CD\n  FROM T;",
+    "options": [
+      "0.4, 0.6",
+      "0.25, 0.4",
+      "0.2, 0.6",
+      "0.25, 0.6"
+    ],
+    "answer": 4,
+    "exp": "PERCENT_RANK는 (순위 - 1) / (전체 행 수 - 1)이므로 (2 - 1) / (5 - 1) = 0.25입니다. CUME_DIST는 자기 값 이하인 행의 비율이므로 200 이하인 3행 / 5행 = 0.6입니다.",
+    "why": [
+      "PERCENT_RANK를 순위 2 / 전체 5로 계산한 값입니다. 순위와 행 수에서 각각 1을 뺍니다.",
+      "CUME_DIST에서 동점인 3번 행을 빼고 센 값입니다. 같은 값도 함께 셉니다.",
+      "분모에서 1을 빼지 않은 값입니다.",
+      ""
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (ID INT, SAL INT); INSERT INTO T VALUES (1, 100), (2, 200), (3, 200), (4, 300), (5, 400);",
+      "sql": "SELECT PR, CD FROM (SELECT ID, PERCENT_RANK() OVER (ORDER BY SAL) AS PR, CUME_DIST() OVER (ORDER BY SAL) AS CD FROM T) WHERE ID = 2"
+    }
+  },
+  {
+    "id": "x4-win-7",
+    "exam": 4,
+    "unit": "window",
+    "freq": "high",
+    "subject": 2,
+    "topic": "LAG",
+    "q": "T 테이블이 아래와 같을 때 DIFF 값을 결과 순서대로 나열한 것은?",
+    "code": "-- T(DEPT, MM, AMT): ('A', 1, 10), ('A', 2, 30), ('B', 1, 50), ('B', 2, 40)\nSELECT AMT - LAG(AMT, 1, 0)\n             OVER (PARTITION BY DEPT ORDER BY MM) AS DIFF\n  FROM T\n ORDER BY DEPT, MM;",
+    "options": [
+      "10, 20, 20, -10",
+      "NULL, 20, NULL, -10",
+      "10, 20, 50, -10",
+      "-20, 30, 10, 40"
+    ],
+    "answer": 3,
+    "exp": "LAG(AMT, 1, 0)은 같은 부서에서 바로 앞 달의 값을 가져오고, 앞 달이 없으면 0을 씁니다. A는 10 - 0, 30 - 10, B는 50 - 0, 40 - 50입니다.",
+    "why": [
+      "부서를 나누지 않고 B의 1월에서 A의 2월 값 30을 뺀 결과입니다.",
+      "세 번째 인자 0을 빠뜨린 결과입니다. 앞 행이 없을 때 NULL 대신 0을 씁니다.",
+      "",
+      "다음 달 값을 가져오는 LEAD로 계산한 결과입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (DEPT VARCHAR, MM INT, AMT INT); INSERT INTO T VALUES ('A', 1, 10), ('A', 2, 30), ('B', 1, 50), ('B', 2, 40);",
+      "sql": "SELECT AMT - LAG(AMT, 1, 0)\n             OVER (PARTITION BY DEPT ORDER BY MM) AS DIFF\n  FROM T\n ORDER BY DEPT, MM"
+    }
+  },
+  {
+    "id": "x4-win-8",
+    "exam": 4,
+    "unit": "window",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "Top-N 쿼리",
+    "q": "EMP 테이블이 아래와 같을 때 다음 SQL의 결과로 나오는 사원은?",
+    "code": "-- EMP(ENAME, SAL): ('A', 500), ('B', 400), ('C', 400), ('D', 300)\nSELECT ENAME\n  FROM EMP\n ORDER BY SAL DESC\n FETCH FIRST 2 ROWS WITH TIES;",
+    "options": [
+      "A, B",
+      "A, B, C",
+      "A",
+      "A, B, C, D"
+    ],
+    "answer": 2,
+    "exp": "WITH TIES는 마지막 순서와 값이 같은 행을 함께 보여줍니다. 2번째 행의 급여가 400이므로 급여가 400인 B와 C가 모두 나옵니다.",
+    "why": [
+      "ROWS ONLY라면 2행만 나옵니다. WITH TIES는 동점을 함께 보여줍니다.",
+      "",
+      "2행을 요청했으므로 1행만 나올 수는 없습니다.",
+      "D의 급여 300은 2번째 행의 400과 다르므로 나오지 않습니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ENAME VARCHAR, SAL INT); INSERT INTO EMP VALUES ('A', 500), ('B', 400), ('C', 400), ('D', 300);",
+      "sql": "SELECT ENAME FROM (SELECT ENAME, RANK() OVER (ORDER BY SAL DESC) AS RK FROM EMP) WHERE RK <= 2 ORDER BY ENAME"
+    }
+  },
+  {
+    "id": "x4-hier-1",
+    "exam": 4,
+    "unit": "hier",
+    "freq": "high",
+    "subject": 2,
+    "topic": "계층 쿼리",
+    "q": "ORG 테이블이 아래와 같을 때 다음 SQL의 결과로 나오는 ID를 모두 고른 것은?",
+    "code": "-- ORG(ID, PID): (1, NULL), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3)\nSELECT ID\n  FROM ORG\n START WITH PID IS NULL\nCONNECT BY PRIOR ID = PID\n       AND ID <> 2;",
+    "options": [
+      "1, 3, 6",
+      "1, 3, 4, 5, 6",
+      "1, 2, 3, 4, 5, 6",
+      "1, 3"
+    ],
+    "answer": 1,
+    "exp": "CONNECT BY에 적은 ID <> 2는 2번으로 내려가는 길을 끊습니다. 2번이 빠지면 그 아래의 4, 5번도 나오지 않아 1, 3, 6만 남습니다.",
+    "why": [
+      "",
+      "WHERE ID <> 2로 썼을 때의 결과입니다. WHERE는 모두 펼친 뒤 2번 행만 지웁니다.",
+      "ID <> 2 조건을 적용하지 않은 결과입니다.",
+      "3번 아래의 6번은 조건에 걸리지 않으므로 계속 펼쳐집니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE ORG (ID INT, PID INT); INSERT INTO ORG VALUES (1, NULL), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3);",
+      "sql": "WITH RECURSIVE H(ID) AS (SELECT ID FROM ORG WHERE PID IS NULL UNION ALL SELECT O.ID FROM ORG O JOIN H ON O.PID = H.ID AND O.ID <> 2) SELECT ID FROM H ORDER BY ID"
+    }
+  },
+  {
+    "id": "x4-hier-2",
+    "exam": 4,
+    "unit": "hier",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "계층형 질의 키워드",
+    "q": "Oracle 계층형 질의에 대한 설명으로 가장 적절하지 않은 것은?",
+    "options": [
+      "LEVEL은 START WITH로 시작한 행에서 1이고 아래로 내려갈수록 1씩 커진다",
+      "CONNECT_BY_ISLEAF는 더 내려갈 자식이 없는 행이면 1, 있으면 0이다",
+      "NOCYCLE을 쓰면 데이터에 순환이 있어도 오류 없이 실행할 수 있다",
+      "ORDER SIBLINGS BY는 계층 구조와 상관없이 전체 행을 한꺼번에 정렬한다"
+    ],
+    "answer": 4,
+    "exp": "ORDER SIBLINGS BY는 계층 구조를 그대로 두고 부모가 같은 형제끼리만 정렬합니다. 전체를 한꺼번에 정렬하는 것은 일반 ORDER BY입니다.",
+    "why": [
+      "시작한 행의 LEVEL은 1입니다. 맞는 설명입니다.",
+      "말단(리프) 행이면 1입니다. 맞는 설명입니다.",
+      "NOCYCLE이 없으면 순환을 만났을 때 오류가 납니다. 맞는 설명입니다.",
+      ""
+    ]
+  },
+  {
+    "id": "x4-hier-3",
+    "exam": 4,
+    "unit": "hier",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "정규 표현식",
+    "q": "Oracle에서 다음 SQL의 결과는?",
+    "code": "SELECT REGEXP_SUBSTR('SQLD62-2026', '[0-9]+', 1, 2)\n  FROM DUAL;",
+    "options": [
+      "62",
+      "2",
+      "2026",
+      "-2026"
+    ],
+    "answer": 3,
+    "exp": "[0-9]+는 숫자가 한 개 이상 이어진 부분입니다. 1번째 글자부터 찾아 첫 번째는 62, 두 번째는 2026이고, 마지막 인자 2가 두 번째를 뜻합니다.",
+    "why": [
+      "첫 번째로 찾은 부분입니다. 마지막 인자가 1일 때의 결과입니다.",
+      "+가 없어서 숫자를 한 글자씩 찾는다면 두 번째는 2입니다. +가 있으므로 이어진 숫자 전체가 한 덩어리입니다.",
+      "",
+      "[0-9]는 숫자만 뜻하므로 '-'는 포함되지 않습니다."
+    ],
+    "check": {
+      "sql": "SELECT regexp_extract_all('SQLD62-2026', '[0-9]+')[2]"
+    }
+  },
+  {
+    "id": "x4-hier-4",
+    "exam": 4,
+    "unit": "hier",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "PIVOT",
+    "q": "T(DEPT, QTR, AMT) 테이블에 대해 다음 Oracle SQL과 같은 결과를 내는 SQL은?",
+    "code": "SELECT *\n  FROM T\n PIVOT (SUM(AMT) FOR QTR IN (1 AS Q1, 2 AS Q2));",
+    "options": [
+      "SELECT DEPT,\n       SUM(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       SUM(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT",
+      "SELECT DEPT,\n       SUM(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       SUM(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT, QTR",
+      "SELECT DEPT,\n       COUNT(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       COUNT(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT",
+      "SELECT DEPT,\n       CASE WHEN QTR = 1 THEN AMT END AS Q1,\n       CASE WHEN QTR = 2 THEN AMT END AS Q2\n  FROM T\n GROUP BY DEPT"
+    ],
+    "answer": 1,
+    "exp": "PIVOT은 FOR에 적은 QTR 값을 컬럼으로 바꾸고, 남은 컬럼인 DEPT로 묶어 합계를 구합니다. SUM(CASE ...)와 GROUP BY DEPT로 똑같이 만들 수 있습니다.",
+    "why": [
+      "",
+      "QTR로도 묶으면 부서마다 분기 수만큼 행이 나뉘어 한 줄로 모이지 않습니다.",
+      "COUNT는 금액의 합계가 아니라 건수를 구합니다.",
+      "QTR과 AMT가 GROUP BY에 없고 집계 함수로 감싸지도 않아 오류입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE T (DEPT VARCHAR, QTR INT, AMT INT); INSERT INTO T VALUES ('A', 1, 10), ('A', 1, 20), ('A', 2, 30), ('B', 2, 40);",
+      "pick": [
+        "SELECT DEPT,\n       SUM(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       SUM(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT ORDER BY 1, 2, 3",
+        "SELECT DEPT,\n       SUM(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       SUM(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT, QTR ORDER BY 1, 2, 3",
+        "SELECT DEPT,\n       COUNT(CASE WHEN QTR = 1 THEN AMT END) AS Q1,\n       COUNT(CASE WHEN QTR = 2 THEN AMT END) AS Q2\n  FROM T\n GROUP BY DEPT ORDER BY 1, 2, 3",
+        "SELECT DEPT,\n       CASE WHEN QTR = 1 THEN AMT END AS Q1,\n       CASE WHEN QTR = 2 THEN AMT END AS Q2\n  FROM T\n GROUP BY DEPT ORDER BY 1, 2, 3"
+      ],
+      "want": "(A, 30, 30), (B, NULL, 40)"
+    }
+  },
+  {
+    "id": "x4-mng-1",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "MERGE",
+    "q": "S, I 테이블이 아래와 같을 때, Oracle에서 다음 SQL을 실행한 뒤 S의 행 수와 QTY 합계를 순서대로 나열한 것은?",
+    "code": "-- S(ID, QTY): (1, 10), (2, 20), (3, 30)\n-- I(ID, QTY): (2, 5), (3, -30), (4, 40)\nMERGE INTO S\nUSING I ON (S.ID = I.ID)\n WHEN MATCHED THEN\n      UPDATE SET S.QTY = S.QTY + I.QTY\n      DELETE WHERE S.QTY = 0\n WHEN NOT MATCHED THEN\n      INSERT (ID, QTY) VALUES (I.ID, I.QTY);",
+    "options": [
+      "4, 75",
+      "3, 75",
+      "3, 35",
+      "4, 105"
+    ],
+    "answer": 2,
+    "exp": "2번은 20 + 5 = 25, 3번은 30 - 30 = 0이 됩니다. DELETE WHERE는 수정된 뒤의 값으로 판단하므로 0이 된 3번이 지워지고, 짝이 없는 4번은 새로 들어갑니다. 남는 행은 (1, 10), (2, 25), (4, 40)입니다.",
+    "why": [
+      "0이 된 3번 행이 DELETE WHERE로 지워지는 것을 빠뜨렸습니다. 합계는 같지만 행 수가 다릅니다.",
+      "",
+      "짝이 없는 4번이 새로 들어가는 것을 빠뜨린 합계입니다.",
+      "3번을 수정하지 않고 그대로 둔 값입니다. 짝이 있으므로 수정됩니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE S (ID INT, QTY INT); INSERT INTO S VALUES (1, 10), (2, 20), (3, 30); CREATE TABLE I (ID INT, QTY INT); INSERT INTO I VALUES (2, 5), (3, -30), (4, 40); INSERT INTO S SELECT ID, NULL FROM I WHERE ID NOT IN (SELECT ID FROM S); UPDATE S SET QTY = COALESCE(S.QTY, 0) + I.QTY FROM I WHERE S.ID = I.ID; DELETE FROM S WHERE QTY = 0;",
+      "sql": "SELECT COUNT(*), SUM(QTY) FROM S"
+    }
+  },
+  {
+    "id": "x4-mng-2",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "INSERT FIRST",
+    "q": "SRC 테이블이 아래와 같고 BIG, MID, SMALL은 비어 있다. Oracle에서 다음 SQL을 실행한 뒤 BIG, MID, SMALL의 행 수를 순서대로 나열한 것은?",
+    "code": "-- SRC(ID, AMT): (1, 50), (2, 100), (3, 300), (4, 500), (5, 250)\nINSERT FIRST\n  WHEN AMT >= 300 THEN INTO BIG VALUES (ID, AMT)\n  WHEN AMT >= 100 THEN INTO MID VALUES (ID, AMT)\n  ELSE INTO SMALL VALUES (ID, AMT)\nSELECT ID, AMT FROM SRC;",
+    "options": [
+      "2, 4, 1",
+      "5, 4, 1",
+      "2, 4, 0",
+      "2, 2, 1"
+    ],
+    "answer": 4,
+    "exp": "INSERT FIRST는 행마다 위에서부터 처음 맞는 조건 하나에만 넣습니다. 300, 500은 BIG, 100, 250은 MID, 50은 SMALL에 들어갑니다.",
+    "why": [
+      "INSERT ALL이었다면 300과 500이 MID에도 들어가 4가 됩니다. FIRST는 처음 맞는 한 곳에만 넣습니다.",
+      "조건을 보지 않고 BIG에 모두 넣은 값입니다.",
+      "어떤 조건에도 맞지 않는 50은 ELSE의 SMALL에 들어갑니다.",
+      ""
+    ],
+    "check": {
+      "setup": "CREATE TABLE SRC (ID INT, AMT INT); INSERT INTO SRC VALUES (1, 50), (2, 100), (3, 300), (4, 500), (5, 250);",
+      "sql": "SELECT COUNT(CASE WHEN AMT >= 300 THEN 1 END), COUNT(CASE WHEN AMT >= 100 AND NOT AMT >= 300 THEN 1 END), COUNT(CASE WHEN NOT (AMT >= 300 OR AMT >= 100) THEN 1 END) FROM SRC"
+    }
+  },
+  {
+    "id": "x4-mng-3",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "high",
+    "subject": 2,
+    "topic": "SAVEPOINT",
+    "q": "비어 있는 T(C1) 테이블에 Oracle에서 다음 SQL을 차례로 실행했을 때 마지막 SELECT의 결과는?",
+    "code": "INSERT INTO T VALUES (1);\nSAVEPOINT SP1;\nINSERT INTO T VALUES (2);\nSAVEPOINT SP1;\nINSERT INTO T VALUES (3);\nROLLBACK TO SP1;\nCOMMIT;\nSELECT C1 FROM T ORDER BY C1;",
+    "options": [
+      "1",
+      "1, 3",
+      "1, 2",
+      "1, 2, 3"
+    ],
+    "answer": 3,
+    "exp": "같은 이름의 SAVEPOINT를 다시 만들면 나중 위치가 쓰입니다. ROLLBACK TO SP1은 두 번째 SP1로 돌아가므로 3만 취소되고 1과 2가 남습니다.",
+    "why": [
+      "첫 번째 SP1로 돌아갔다고 본 결과입니다. 같은 이름이면 나중에 만든 위치가 쓰입니다.",
+      "취소되는 것은 두 번째 SP1 다음에 넣은 3이고, 2는 그 전에 넣어 남습니다.",
+      "",
+      "ROLLBACK TO SP1로 두 번째 SP1 이후에 넣은 3이 취소됩니다."
+    ],
+    "check": {
+      "db": "sqlite",
+      "setup": "CREATE TABLE T (C1 INT); BEGIN; INSERT INTO T VALUES (1); SAVEPOINT SP1; INSERT INTO T VALUES (2); SAVEPOINT SP1; INSERT INTO T VALUES (3); ROLLBACK TO SP1; COMMIT;",
+      "sql": "SELECT C1 FROM T ORDER BY C1"
+    }
+  },
+  {
+    "id": "x4-mng-4",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "high",
+    "subject": 2,
+    "topic": "DELETE와 TRUNCATE",
+    "q": "Oracle에서 DELETE, TRUNCATE, DROP에 대한 설명으로 가장 적절한 것은?",
+    "options": [
+      "DELETE는 WHERE 절 없이 실행할 수 없다",
+      "TRUNCATE는 테이블 구조는 남기고 모든 행을 지우며, ROLLBACK으로 되돌릴 수 없다",
+      "DROP TABLE은 행만 지우고 테이블 구조는 남긴다",
+      "DELETE로 지운 행은 COMMIT 전이라도 ROLLBACK으로 되돌릴 수 없다"
+    ],
+    "answer": 2,
+    "exp": "TRUNCATE는 DDL이라 실행하면 자동으로 COMMIT됩니다. 구조는 남지만 지운 행은 ROLLBACK으로 되돌릴 수 없습니다.",
+    "why": [
+      "WHERE를 쓰지 않으면 모든 행을 지웁니다. 오류가 아닙니다.",
+      "",
+      "DROP TABLE은 행과 구조를 모두 없앱니다.",
+      "DELETE는 DML이라 COMMIT하기 전에는 ROLLBACK으로 되돌릴 수 있습니다."
+    ]
+  },
+  {
+    "id": "x4-mng-5",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "외래키",
+    "q": "다음 SQL을 차례로 실행했을 때 마지막 SELECT의 결과는?",
+    "code": "CREATE TABLE P (ID INT PRIMARY KEY);\nCREATE TABLE C1 (PID INT REFERENCES P(ID)\n                         ON DELETE CASCADE);\nCREATE TABLE C2 (PID INT REFERENCES P(ID)\n                         ON DELETE SET NULL);\n-- P에 1, 2, 3 / C1에 1, 1, 2 / C2에 1, 3을 넣은 뒤\nDELETE FROM P WHERE ID = 1;\nSELECT (SELECT COUNT(*) FROM C1),\n       (SELECT COUNT(*) FROM C2),\n       (SELECT COUNT(PID) FROM C2)\n  FROM DUAL;",
+    "options": [
+      "1, 2, 1",
+      "1, 1, 1",
+      "3, 2, 2",
+      "1, 2, 2"
+    ],
+    "answer": 1,
+    "exp": "C1은 ON DELETE CASCADE라서 부모 1을 가리키던 2행이 함께 지워져 1행이 남습니다. C2는 ON DELETE SET NULL이라서 행은 2건 그대로이고, PID 하나가 NULL이 되어 COUNT(PID)는 1입니다.",
+    "why": [
+      "",
+      "C2의 행까지 지워졌다고 본 값입니다. SET NULL은 행을 지우지 않습니다.",
+      "자식에 아무 변화가 없다고 본 값입니다. 두 옵션 모두 부모를 지우면 자식에 영향을 줍니다.",
+      "COUNT(PID)는 NULL을 세지 않으므로 1입니다."
+    ],
+    "check": {
+      "db": "sqlite",
+      "setup": "CREATE TABLE P (ID INT PRIMARY KEY); CREATE TABLE C1 (PID INT REFERENCES P(ID) ON DELETE CASCADE); CREATE TABLE C2 (PID INT REFERENCES P(ID) ON DELETE SET NULL); INSERT INTO P VALUES (1), (2), (3); INSERT INTO C1 VALUES (1), (1), (2); INSERT INTO C2 VALUES (1), (3); DELETE FROM P WHERE ID = 1;",
+      "sql": "SELECT (SELECT COUNT(*) FROM C1), (SELECT COUNT(*) FROM C2), (SELECT COUNT(PID) FROM C2)"
+    }
+  },
+  {
+    "id": "x4-mng-6",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "제약조건",
+    "q": "T 테이블을 아래와 같이 만들고 한 행을 넣었다. 다음 INSERT를 각각 따로 실행할 때 오류가 발생하는 것은?",
+    "code": "CREATE TABLE T (\n  ID   NUMBER PRIMARY KEY,\n  CODE VARCHAR2(3) UNIQUE,\n  AMT  NUMBER DEFAULT 0 CHECK (AMT >= 0),\n  NM   VARCHAR2(10) NOT NULL\n);\nINSERT INTO T VALUES (1, 'A01', 10, '가');",
+    "options": [
+      "INSERT INTO T (ID, NM) VALUES (2, '나')",
+      "INSERT INTO T VALUES (3, NULL, NULL, '다')",
+      "INSERT INTO T VALUES (4, 'a01', 0, '가')",
+      "INSERT INTO T (ID, CODE, AMT) VALUES (5, 'A02', 5)"
+    ],
+    "answer": 4,
+    "exp": "NM은 NOT NULL이고 DEFAULT도 없는데 값을 주지 않았으므로 NULL이 들어가려다 오류가 납니다.",
+    "why": [
+      "CODE는 NULL, AMT는 DEFAULT인 0이 들어갑니다. NM에 값이 있어 정상입니다.",
+      "UNIQUE와 CHECK는 NULL을 허용합니다. 정상입니다.",
+      "'a01'과 'A01'은 대소문자가 달라 다른 값이고, NM에는 중복을 막는 제약이 없습니다. 정상입니다.",
+      ""
+    ],
+    "check": {
+      "db": "sqlite",
+      "setup": "CREATE TABLE T (ID NUMBER PRIMARY KEY, CODE VARCHAR2(3) UNIQUE, AMT NUMBER DEFAULT 0 CHECK (AMT >= 0), NM VARCHAR2(10) NOT NULL); INSERT INTO T VALUES (1, 'A01', 10, '가');",
+      "errs": [
+        "INSERT INTO T (ID, NM) VALUES (2, '나')",
+        "INSERT INTO T VALUES (3, NULL, NULL, '다')",
+        "INSERT INTO T VALUES (4, 'a01', 0, '가')",
+        "INSERT INTO T (ID, CODE, AMT) VALUES (5, 'A02', 5)"
+      ]
+    }
+  },
+  {
+    "id": "x4-mng-7",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "권한 관리",
+    "q": "Oracle에서 다음 순서로 권한을 주고 회수했다. 마지막에 ORDERS 테이블을 조회할 수 있는 사용자에 대한 설명으로 옳은 것은? (다른 권한은 없다)",
+    "code": "[소유자 PARK] GRANT SELECT ON ORDERS TO KIM\n                WITH GRANT OPTION;\n[KIM]         GRANT SELECT ON PARK.ORDERS TO LEE;\n[소유자 PARK] REVOKE SELECT ON ORDERS FROM KIM;",
+    "options": [
+      "KIM과 LEE 모두 조회할 수 있다",
+      "KIM은 조회할 수 없고 LEE는 조회할 수 있다",
+      "KIM과 LEE 모두 조회할 수 없다",
+      "KIM은 조회할 수 있고 LEE는 조회할 수 없다"
+    ],
+    "answer": 3,
+    "exp": "WITH GRANT OPTION으로 받은 객체 권한을 회수하면, 그 사용자가 다른 사람에게 준 권한도 함께 회수됩니다. KIM이 LEE에게 준 권한까지 사라집니다.",
+    "why": [
+      "소유자가 KIM의 권한을 회수했으므로 KIM부터 조회할 수 없습니다.",
+      "시스템 권한의 WITH ADMIN OPTION이라면 LEE의 권한이 남습니다. 객체 권한의 WITH GRANT OPTION은 함께 회수됩니다.",
+      "",
+      "회수 대상이 KIM이므로 KIM은 조회할 수 없습니다."
+    ]
+  },
+  {
+    "id": "x4-mng-8",
+    "exam": 4,
+    "unit": "manage",
+    "freq": "mid",
+    "subject": 2,
+    "topic": "UPDATE",
+    "q": "EMP, NEWSAL 테이블이 아래와 같을 때, 다음 SQL을 실행한 뒤 EMP의 SAL 값을 ID 순서대로 나열한 것은?",
+    "code": "-- EMP(ID, SAL): (1, 100), (2, 200), (3, 300)\n-- NEWSAL(ID, SAL): (1, 150), (3, 350)\nUPDATE EMP E\n   SET SAL = (SELECT N.SAL\n                FROM NEWSAL N\n               WHERE N.ID = E.ID);",
+    "options": [
+      "150, 200, 350",
+      "150, NULL, 350",
+      "100, 200, 300",
+      "150, 0, 350"
+    ],
+    "answer": 2,
+    "exp": "UPDATE에 WHERE가 없으므로 모든 행이 바뀝니다. NEWSAL에 없는 2번은 서브쿼리 결과가 없어 NULL로 바뀝니다. 짝이 있는 행만 바꾸려면 WHERE EXISTS를 더해야 합니다.",
+    "why": [
+      "2번이 그대로 남으려면 WHERE EXISTS처럼 대상을 줄이는 조건이 있어야 합니다.",
+      "",
+      "아무것도 바뀌지 않은 값입니다. 서브쿼리에 짝이 있는 1번과 3번은 새 값으로 바뀝니다.",
+      "결과가 없는 스칼라 서브쿼리는 0이 아니라 NULL입니다."
+    ],
+    "check": {
+      "setup": "CREATE TABLE EMP (ID INT, SAL INT); INSERT INTO EMP VALUES (1, 100), (2, 200), (3, 300); CREATE TABLE NEWSAL (ID INT, SAL INT); INSERT INTO NEWSAL VALUES (1, 150), (3, 350); UPDATE EMP AS E\n   SET SAL = (SELECT N.SAL\n                FROM NEWSAL N\n               WHERE N.ID = E.ID);",
+      "sql": "SELECT SAL FROM EMP ORDER BY ID"
+    }
   }
 ];
 
@@ -19331,7 +20702,9 @@ window.SQLD_STUDY = [
    "UPDATE의 SET 오른쪽은 모두 '바꾸기 전 값'으로 계산해요. 그래서 SET A = B, B = A를 하면 두 값이 서로 바뀌어요.",
    "SET 칸 = (서브쿼리)에서 서브쿼리가 찾은 줄이 없으면 NULL이 들어가요.",
    "DELETE … WHERE 칸 IN (서브쿼리)처럼 다른 표를 보고 지울 줄을 고를 수 있어요.",
-   "CREATE TABLE 새표 AS SELECT …(CTAS)는 칸과 데이터를 복사하지만, 제약조건은 NOT NULL만 따라와요."
+   "CREATE TABLE 새표 AS SELECT …(CTAS)는 칸과 데이터를 복사하지만, 제약조건은 NOT NULL만 따라와요.",
+   "INSERT ALL과 INSERT FIRST는 SELECT 결과를 조건에 따라 여러 표에 나눠 넣는 Oracle 문법이에요.",
+   "MERGE의 WHEN MATCHED에서 UPDATE 뒤에 DELETE WHERE를 붙이면, 고친 줄 중 조건에 맞는 줄을 지워요."
   ],
   "ex": [
    {
@@ -19542,6 +20915,28 @@ window.SQLD_STUDY = [
      ]
     },
     "memo": "MERGE는 '있으면 고치고 없으면 넣기'. CTAS는 '모양과 내용은 복사, 약속은 NOT NULL만'."
+   },
+   {
+    "table": {
+     "cols": [
+      "금액이 300인 줄을 넣을 때",
+      "300 이상 → 큰표",
+      "100 이상 → 중간표"
+     ],
+     "rows": [
+      [
+       "INSERT ALL",
+       "O",
+       "O (맞는 곳 모두)"
+      ],
+      [
+       "INSERT FIRST",
+       "O",
+       "X (처음 맞는 한 곳만)"
+      ]
+     ]
+    },
+    "memo": "ALL은 '맞는 곳 모두', FIRST는 '처음 맞는 한 곳'. MERGE의 DELETE WHERE는 '고친 뒤의 값'을 보고 지워요."
    }
   ]
  },

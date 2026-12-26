@@ -3,6 +3,8 @@
 # 2) check가 달린 SQL 문제는 DuckDB로 실제 실행해서 정답 보기와 결과가 같은지 확인
 #    - sql:  결과가 정답 보기와 같고, 나머지 보기와는 달라야 함
 #    - sqls: 보기 4개의 SQL 중 정답 번호의 결과만 나머지 셋과 달라야 함
+#    - pick + want: 보기 4개의 SQL 중 정답만 결과가 want와 같아야 함 (오류 나는 보기는 "오류")
+#    - errs: 보기 4개의 SQL 중 정답만 오류가 나야 함
 #    - db: "sqlite"면 SQLite로 실행 (SAVEPOINT, 외래키 CASCADE처럼 DuckDB에 없는 기능)
 # Oracle 문법(NVL, DECODE 등)은 아래 매크로로 흉내 내고, NULL 정렬도 Oracle처럼 맞춤
 import collections, decimal, json, re, subprocess, sys
@@ -54,6 +56,10 @@ def run(setup, sql, db=None):
     if setup: c.execute(setup)
     return fmt(c.execute(sql).fetchall())
 
+def attempt(*a):
+    try: return norm(run(*a))
+    except (duckdb.BinderException, sqlite3.IntegrityError): return "오류" # 문법에 맞지 않는 컬럼·제약조건 위반만 오류로 인정
+
 norm = lambda t: re.sub(r"\s+", " ", str(t)).strip()
 ids = collections.Counter(q["id"] for q in qs)
 checked = 0
@@ -86,6 +92,10 @@ for q in qs:
                 errors.append(f"{where}: 실행 결과 [{got}] ≠ 정답 보기 [{o[q['answer'] - 1]}]")
             others = [i + 1 for i, x in enumerate(o) if i + 1 != q["answer"] and norm(x) == got]
             if others: errors.append(f"{where}: 다른 보기 {others}도 실행 결과와 같음")
+        elif "pick" in ck or "errs" in ck:
+            res = [attempt(ck.get("setup"), s, ck.get("db")) for s in ck.get("pick") or ck["errs"]]
+            hit = [i + 1 for i, r in enumerate(res) if r == norm(ck.get("want", "오류"))]
+            if hit != [q["answer"]]: errors.append(f"{where}: 보기별 결과 {res} → 맞는 것은 {hit}, 정답은 {q['answer']}번")
         else:
             res = [norm(run(ck.get("setup"), s, ck.get("db"))) for s in ck["sqls"]]
             odd = [i + 1 for i, r in enumerate(res) if res.count(r) == 1]

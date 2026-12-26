@@ -40,6 +40,9 @@ input[type="date"] { font:inherit; color:inherit; background:var(--card); border
 pre { margin:0; background:#0f1a33; color:#dfe7ff; border-radius:.75rem; padding:1rem; overflow-x:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.9rem; line-height:1.6; }
 .qtext { font-size:1.25rem; line-height:1.6; }
 .opt { display:flex; gap:.8rem; font-size:1.05rem; }
+.opt span { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
+.opt .sql { font:.82rem/1.6 ui-monospace, monospace; }
+.data { align-items:flex-start; gap:.8rem 1.2rem; }
 .opt b { flex:none; width:1.8rem; height:1.8rem; border-radius:50%; border:1.5px solid var(--muted); display:grid; place-items:center; font-size:.85rem; }
 .opt[aria-checked="true"] b { background:var(--ink); color:var(--card); border-color:var(--ink); }
 .ok { border-color:var(--ok); background:var(--ok-soft); } .ok b { background:var(--ok); color:var(--card); border-color:var(--ok); }
@@ -106,7 +109,18 @@ const C = "①②③④", KEY = "sqld-quiz-v1", $ = s => document.querySelector(
 const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const pct = (c, n) => (n ? Math.round((c / n) * 100) : 0);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-const code = q => (q.code ? `<pre>${esc(q.code)}</pre>` : "");
+// 문제 지문: 그림(pic), 표로 그린 데이터, SQL. '-- T(ID, V): (1, 'A'), (2, NULL)' 줄은 실제 시험처럼 표로 보여줌
+const cells = t => t.match(/'[^']*'|[^,\s'][^,']*/g).map(v => v.trim().replace(/^'(.*[^\d\s.].*)'$/, (m, x) => (x !== x.trim() || x === "NULL" ? m : x)));
+const code = q => {
+  const data = [], rest = (q.code || "").split("\n").filter(l => {
+    const m = l.match(/^-- *([^\s(),:']+)\(([^()']+)\): *(\((?:'[^']*'|[^()'])*\)(?:, *\((?:'[^']*'|[^()'])*\))*)$/);
+    const cols = m && cells(m[2]), rows = m && m[3].match(/\((?:'[^']*'|[^()'])*\)/g).map(r => cells(r.slice(1, -1)));
+    if (!m || rows.some(r => r.length !== cols.length)) return true;
+    data.push(grid({ cols, rows }, m[1]));
+  }).join("\n");
+  return `${q.pic ? svgPic(q.pic) : ""}${data.length ? `<div class="row data">${data.join("")}</div>` : ""}${rest ? `<pre>${esc(rest)}</pre>` : ""}`;
+};
+const svgPic = p => p.replace("<svg", '<svg class="pic" role="img" aria-label="그림"');
 const ans = (q, n) => `${C[n - 1]} ${esc(q.options[n - 1])}`;
 // 정답이 아닌 보기마다 짧은 풀이 (why[k], 정답 칸은 비어 있음)
 const more = q => (q.why ? `<div class="why"><span class="muted">다른 보기 풀이</span>${q.options.map((o, k) => (q.why[k] ? `<p><strong>${C[k]} ${esc(o)}</strong><br>${esc(q.why[k])}</p>` : "")).join("")}</div>` : "");
@@ -244,7 +258,7 @@ function studyHome() {
 
 // 이론 그림(설명 위)과 비교표·외우기 팁(설명 아래). steps가 있는 그림은 이전/다음 버튼으로 한 단계씩
 const fig = (f, top) => { const i = FIGS.indexOf(f); return top ? (f.pic ? `<div class="stack">
-  <div id="fig${i}">${f.pic.replace("<svg", '<svg class="pic" role="img" aria-label="그림"')}</div>
+  <div id="fig${i}">${svgPic(f.pic)}</div>
   ${f.steps ? `<strong id="cap${i}" style="color:var(--accent)">${esc(f.steps[0])}</strong>  <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center"><button data-step="${i}:-1" class="center">◀ 이전</button><span id="cnt${i}" class="muted">1 / ${f.steps.length}</span><button data-step="${i}:1" class="center">다음 ▶</button></div>` : ""}</div>` : "")
   : f.table || f.memo ? `<div class="stack memo">${f.table ? grid(f.table) : ""}${f.table2 ? grid(f.table2) : ""}
   ${f.memo ? `<p class="card" style="background:var(--ok-soft);border:0"><strong>외우기 팁</strong><br>${esc(f.memo)}</p>` : ""}</div>` : ""; };
@@ -273,7 +287,7 @@ const TOPIC = { g03: "SQL 분류", m01: "특징|관점|유의점|중요성|좋�
   l18: "^RANK|DENSE|^순위|^윈도우 함수$", l19: "PARTITION|누적 합계|집계 윈도우", l35: "범위|RANGE|ROWS|이동|VALUE|앞뒤|누적 최댓값|사용 위치", l36: "NTILE|CUME|PERCENT|RATIO|LAG|LEAD|윈도우 함수 종류",
   l20: "Top-N", l34: "ROWNUM|TOP", l21: "^ROLLUP", l37: "CUBE|GROUPING",
   l22: "^계층 쿼리$|PRIOR|^LEVEL$|역방향", l38: "CONNECT_BY|SYS_|SIBLINGS|START|계층 전개|계층형|셀프", l39: "PIVOT", l40: "REGEXP|정규",
-  l23: "^(INSERT|UPDATE|DELETE)$|TRUNCATE|^(DELETE|UPDATE)와 NULL", l41: "MERGE|INSERT \\.\\.\\.|값 교환|서브쿼리|CTAS", l24: "트랜잭션|SAVEPOINT|커밋|COMMIT",
+  l23: "^(INSERT|UPDATE|DELETE)$|TRUNCATE|^(DELETE|UPDATE)와 NULL", l41: "MERGE|INSERT (\\.\\.\\.|FIRST)|값 교환|서브쿼리|CTAS", l24: "트랜잭션|SAVEPOINT|커밋|COMMIT",
   l25: "^제약|KEY$|^외래키$|^CHECK 제약$", l42: "ON DELETE|[와과] NULL|DEFAULT|ALTER|CHAR|RENAME|테이블 이름", l26: "GRANT|ROLE|권한" };
 const lessonOf = q => { const ls = STUDY.filter(l => l.unit === q.unit); return ls.find(l => TOPIC[l.id] && new RegExp(TOPIC[l.id]).test(q.topic)) || ls.find(l => !TOPIC[l.id] && l.id[0] !== "g"); };
 function theory(l) { // 문제 풀다가 이론 보기: ←로 풀던 문제로 돌아감 (기록은 그대로)
@@ -289,7 +303,7 @@ document.addEventListener("toggle", e => e.target.querySelectorAll?.("[id^=fig]"
 const exTable = ex => { const ls = ex.split("\n"), cap = ls[0].includes("→") ? "" : ls.shift();
   if (!ls.length || !ls.every(x => x.includes("→"))) return `<pre>${esc(ex)}</pre>`;
   return `<div class="memo">${grid({ cols: ["이렇게 하면", "결과"], rows: ls.map(x => { const k = x.indexOf("→"); return [x.slice(0, k).trim(), x.slice(k + 1).trim()]; }) }, cap)}</div>`; };
-const trapMore = t => `${t.pic ? t.pic.replace("<svg", '<svg class="pic" role="img" aria-label="그림"') : ""}${t.table ? `<div class="memo">${grid(t.table, t.table.cap)}</div>` : ""}${t.ex ? exTable(t.ex) : ""}`;
+const trapMore = t => `${t.pic ? svgPic(t.pic) : ""}${t.table ? `<div class="memo">${grid(t.table, t.table.cap)}</div>` : ""}${t.ex ? exTable(t.ex) : ""}`;
 
 // 함정: 요약을 읽고 바로 그 함정 3문제로 확인. 정답률은 연습과 따로 (stats.t)
 function trapHome() {
@@ -382,14 +396,14 @@ function planCard() {
 
 // 시험 전날 요약 카드: 함정 요약과 틀렸던 문제의 핵심을 한 장씩 넘겨 보기
 function brief(i = 0) {
-  const cards = [...TRAPS.map(t => ({ tag: "함정", head: t.title, body: t.body, t })), ...reviewIds().map(id => { const q = byId[id]; return { tag: `${q.subject}과목 · ${q.topic}`, head: q.q, code: q.code, ans: ans(q, q.answer), body: q.exp }; })];
+  const cards = [...TRAPS.map(t => ({ tag: "함정", head: t.title, body: t.body, t })), ...reviewIds().map(id => { const q = byId[id]; return { tag: `${q.subject}과목 · ${q.topic}`, head: q.q, q, ans: ans(q, q.answer), body: q.exp }; })];
   const c = cards[i], trap = i < TRAPS.length;
   show(`
     <div class="row bar"><button id="out" aria-label="나가기" class="back">✕</button><strong>${i + 1} / ${cards.length}</strong><span class="muted">${trap ? "함정" : "틀렸던 문제"}</span></div>
     <div class="card stack" style="padding:1.5rem 1.25rem">
       <span class="tag ${trap ? "bad" : ""}" style="align-self:flex-start">${esc(c.tag)}</span>
       <h2>${esc(c.head)}</h2>
-      ${c.code ? `<pre>${esc(c.code)}</pre>` : ""}
+      ${c.q ? code(c.q) : ""}
       ${c.ans ? `<strong style="color:var(--ok)">정답 ${c.ans}</strong>` : ""}
       <p>${esc(c.body)}</p>
       ${c.t ? trapMore(c.t) : ""}
@@ -509,7 +523,7 @@ function question() {
     <div class="row"><span class="tag">${q.subject}과목 · ${esc(q.topic)}</span>${q.exam ? `<span class="tag todo">실전 ${q.exam}</span>` : q.trap ? `<span class="tag bad">함정</span>` : `<span class="tag ${FREQ[q.freq][1]}">${FREQ[q.freq][0]}</span>`}${s.prev ? `<span class="tag bad">${s.prev}번 틀렸던 문제</span>` : ""}</div>
     <h2 class="qtext">${esc(q.q)}</h2>
     ${code(q)}
-    ${q.options.map((o, k) => `<button class="opt ${cls(k + 1)}" role="radio" data-n="${k + 1}" aria-checked="${s.picked === k + 1}" ${s.checked || s.tried.includes(k + 1) ? "disabled" : ""}><b>${k + 1}</b><span>${esc(o)}</span></button>`).join("")}`, {
+    ${q.options.map((o, k) => `<button class="opt ${cls(k + 1)}" role="radio" data-n="${k + 1}" aria-checked="${s.picked === k + 1}" ${s.checked || s.tried.includes(k + 1) ? "disabled" : ""}><b>${k + 1}</b><span${o.includes("\n") ? ' class="sql"' : ""}>${esc(o)}</span></button>`).join("")}`, {
     "#quit": () => (s.results.length ? result() : (stop(), home())),
     "[data-n]": b => { s.picked = +b.dataset.n; question(); },
   }, s.picked || s.checked || s.tried.length);
@@ -643,7 +657,7 @@ function exam(n, keepScroll) {
     <div class="row"><span class="tag">${q.subject}과목</span><span class="muted">${r.i + 1}번 문제</span></div>
     <h2 class="qtext">${r.i + 1}. ${esc(q.q)}</h2>
     ${code(q)}
-    ${q.options.map((o, k) => `<button class="opt" role="radio" data-n="${k + 1}" aria-checked="${r.answers[q.id] === k + 1}"><b>${k + 1}</b><span>${esc(o)}</span></button>`).join("")}
+    ${q.options.map((o, k) => `<button class="opt" role="radio" data-n="${k + 1}" aria-checked="${r.answers[q.id] === k + 1}"><b>${k + 1}</b><span${o.includes("\n") ? ' class="sql"' : ""}>${esc(o)}</span></button>`).join("")}
     <p class="muted center">나가도 답과 남은 시간은 저장돼요. 시간이 다 되면 자동으로 제출돼요.</p>`, {
     "#out": home,
     "#sheet": () => sheet(n),
